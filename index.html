@@ -496,6 +496,15 @@ section{position:relative;z-index:2}
     rgba(4,16,12,.66) 50%,
     rgba(4,16,12,.58) 86%,
     rgba(4,16,12,.10) 100%)}
+
+/* ——— живой фон секции: символы дрейфуют вниз, лучи уходят вверх ———
+   Рисуется на canvas, без библиотек. Считает только пока секция на экране. */
+#pains{position:relative;overflow:hidden}
+#pains > .wrap{position:relative;z-index:1}
+.drift{position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  pointer-events:none;opacity:0;transition:opacity 1.4s var(--ease)}
+.drift.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.drift{display:none}}
 .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:26px;font-family:var(--f-mono);font-size:11.5px;
   letter-spacing:.24em;text-transform:uppercase;color:var(--em)}
 .eyebrow::after{content:"";height:1px;flex:1;max-width:120px;background:linear-gradient(90deg,var(--line-2),transparent)}
@@ -1225,6 +1234,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:56px
 
 <!-- ============================ БОЛИ ============================ -->
 <section class="sec" id="pains">
+  <canvas class="drift" id="drift" aria-hidden="true"></canvas>
   <div class="wrap pains">
     <div class="pains-head rv">
       <div class="eyebrow">[ 01 / знакомо? ]</div>
@@ -1966,6 +1976,124 @@ const I18N_DYN = I18N_ALL[LANG] || I18N_ALL.ru;
 })();
 
 document.getElementById("yr").textContent = new Date().getFullYear();
+
+
+/* ---------- живой фон секции «знакомо?» ----------
+   Символы медленно опускаются, лучи летят вверх, близкие точки соединяются
+   линиями. Рядом с курсором символы перещёлкиваются и тянутся к нему.
+   Работает только когда секция видна — иначе не тратим батарею. */
+(() => { try {
+  const cv = document.getElementById("drift");
+  const host = document.getElementById("pains");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!cv || !host || calm) return;
+
+  const ctx = cv.getContext("2d", { alpha: true });
+  const CHARS = "01<>{}[]/\\#@$%&*+=абвгxyzABCXYZ".split("");
+  const EM = "18,226,154";        /* акцент — изумруд */
+  const DIM = "94,122,114";       /* приглушённые точки */
+
+  let w = 0, h = 0, nodes = [], beams = [], raf = 0, live = false;
+  const mouse = { x: -9999, y: -9999 };
+
+  const small = () => window.innerWidth < 760;
+
+  function resize(){
+    const r = host.getBoundingClientRect();
+    w = Math.round(r.width); h = Math.round(r.height);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+
+  function seed(){
+    const n = small() ? 38 : 78;
+    const b = small() ? 10 : 20;
+    nodes = Array.from({length:n}, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vy: Math.random() * .22 + .05,
+      ch: CHARS[(Math.random() * CHARS.length) | 0]
+    }));
+    beams = Array.from({length:b}, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      len: Math.random() * 90 + 40,
+      sp: Math.random() * 2.4 + 1.1,
+      a: Math.random() * .3 + .12
+    }));
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, w, h);
+
+    for (const b of beams){
+      b.y -= b.sp;
+      if (b.y + b.len < 0){ b.y = h + 80; b.x = Math.random() * w; }
+      const g = ctx.createLinearGradient(b.x, b.y, b.x, b.y + b.len);
+      g.addColorStop(0, `rgba(${EM},${b.a})`);
+      g.addColorStop(1, "transparent");
+      ctx.strokeStyle = g; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x, b.y + b.len); ctx.stroke();
+    }
+
+    const LINK = small() ? 90 : 118;
+    ctx.lineWidth = .5;
+    for (let i = 0; i < nodes.length; i++){
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++){
+        const b = nodes[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK){
+          ctx.strokeStyle = `rgba(${DIM},${.16 * (1 - d / LINK)})`;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+    }
+
+    ctx.font = "11px " + getComputedStyle(document.body).getPropertyValue("--f-mono").trim();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (const n of nodes){
+      n.y += n.vy;
+      if (n.y > h + 16){ n.y = -16; n.x = Math.random() * w; }
+
+      const d = Math.hypot(mouse.x - n.x, mouse.y - n.y);
+      const near = d < 160;
+      if (near || Math.random() > .992) n.ch = CHARS[(Math.random() * CHARS.length) | 0];
+
+      if (near){
+        ctx.strokeStyle = `rgba(${EM},${.34 * (1 - d / 160)})`;
+        ctx.lineWidth = .6;
+        ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+      ctx.fillStyle = near ? `rgba(${EM},.85)` : `rgba(${DIM},.42)`;
+      ctx.fillText(n.ch, n.x, n.y);
+    }
+    raf = requestAnimationFrame(draw);
+  }
+
+  function start(){ if (live) return; live = true; cv.classList.add("on"); draw(); }
+  function stop(){ live = false; cancelAnimationFrame(raf); }
+
+  host.addEventListener("pointermove", e => {
+    const r = host.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  host.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+
+  /* считаем только пока секция на экране; нет поддержки — просто рисуем */
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(es => es[0].isIntersecting ? start() : stop(),
+                             { rootMargin: "120px" }).observe(host);
+  } else {
+    start();
+  }
+
+  let t;
+  addEventListener("resize", () => { clearTimeout(t); t = setTimeout(resize, 160); });
+  resize();
+} catch (e) { /* фон — украшение: если не завёлся, страница работает как обычно */ } })();
 
 /* на телефоне hover не существует — проигрываем разлив по касанию */
 document.querySelectorAll(".afb").forEach(el => {
