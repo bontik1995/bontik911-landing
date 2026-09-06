@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>bontik911 — сайты, Telegram-боты и AI-видео | запуск за 3 дня</title>
+<meta name="description" content="Сайт, бот и автоматизация, которые отвечают клиентам вместо тебя — круглосуточно. Делаю вручную, быстро и под ключ. Проекты в 4 странах.">
+<meta name="theme-color" content="#04100C">
+<link rel="canonical" href="https://bontik911.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="bontik911 — сайты, Telegram-боты и AI-видео">
+<meta property="og:description" content="Сайт, бот и автоматизация, которые отвечают вместо тебя — круглосуточно.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'><rect width='76' height='76' rx='16' fill='%23050f0c'/><g fill='%2312E29A' stroke='%2312E29A' stroke-width='3'><line x1='28' y1='26' x2='28' y2='54'/><line x1='28' y1='26' x2='54' y2='40'/><line x1='28' y1='54' x2='54' y2='40'/><circle cx='28' cy='26' r='5' stroke='none'/><circle cx='28' cy='54' r='5' stroke='none'/><circle cx='54' cy='40' r='7' stroke='none'/></g></svg>">
+
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- ШРИФТЫ. Сейчас включён вариант A. Чтобы поменять — замени эту ссылку и три
+     переменные --f-disp / --f-body / --f-mono ниже (готовые блоки в README) -->
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@600;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   bontik911 — лендинг. Один файл: HTML + CSS + JS.
+   Палитра: изумруд · чёрный · морская волна
+   ========================================================================== */
+:root{
+  --ink:#04100C;
+  --ink-2:#071A15;
+  --surface:#0A211B;
+  --surface-2:#0D2A23;
+  --em:#12E29A;          /* изумруд — главный акцент */
+  --em-deep:#0A9E6C;
+  --wave:#1E8E8A;        /* морская волна */
+  --wave-lt:#41C9BE;
+  --foam:#8DF0DC;
+  --text:#E8F5F0;
+  --muted:#8FA9A1;
+  --dim:#5E7A72;
+  --line:rgba(65,201,190,.16);
+  --line-2:rgba(18,226,154,.34);
+  --notch:18px;
+  --maxw:1240px;
+  /* ВАРИАНТ A — «индустриальный»: узкий тяжёлый заголовок + инженерный текст */
+  --f-disp:"Tektur",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --track:-.005em;          /* трекинг заголовков: под каждый шрифт свой */
+  --ease:cubic-bezier(.65,.01,.05,.99);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--text);
+  font-family:var(--f-body);font-size:17px;line-height:1.55;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--em);color:#04100C}
+h1,h2,h3{margin:0;font-family:var(--f-disp);font-weight:700;letter-spacing:var(--track);line-height:1.04}
+p{margin:0}
+
+/* ——— скроллбар ——— */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#040B09}
+::-webkit-scrollbar-thumb{background:#12483A;border-radius:9px}
+::-webkit-scrollbar-thumb:hover{background:var(--em-deep)}
+
+/* ——— утилиты ——— */
+.wrap{width:min(100% - 40px,var(--maxw));margin-inline:auto}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.em{color:var(--em)}
+.notched{clip-path:polygon(0 0,calc(100% - var(--notch)) 0,100% var(--notch),100% 100%,var(--notch) 100%,0 calc(100% - var(--notch)))}
+
+/* ——— матовое стекло: фон виден сквозь каждый блок ——— */
+.glass{
+  background:rgba(7,28,23,.46);
+  -webkit-backdrop-filter:blur(18px) saturate(1.25);
+  backdrop-filter:blur(18px) saturate(1.25);
+  border:1px solid rgba(65,201,190,.16);
+  box-shadow:inset 0 1px 0 rgba(141,240,220,.07), 0 18px 50px rgba(0,0,0,.28);
+}
+.stroke-txt{color:transparent;-webkit-text-stroke:1.4px var(--em);paint-order:stroke fill}
+
+/* ——— полоса прогресса чтения ——— */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--wave),var(--em));box-shadow:0 0 14px var(--em)}
+
+/* ——— курсорный свет (десктоп) ——— */
+#glow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .5s;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(18,226,154,.09),transparent 70%)}
+body.has-pointer #glow{opacity:1}
+
+/* ——— шапка ——— */
+header{position:fixed;top:0;left:0;right:0;z-index:200;transition:background .35s,backdrop-filter .35s,border-color .35s;
+  border-bottom:1px solid transparent}
+header.solid{background:rgba(4,16,12,.5);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);border-bottom-color:var(--line)}
+.hd{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--f-disp);font-weight:600;font-size:19px;letter-spacing:.01em}
+.logo svg{width:26px;height:26px;flex:none;overflow:visible}
+.logo .nd{fill:var(--em)}
+.logo .ln{stroke:var(--em);stroke-width:3.4;opacity:.85}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+
+/* ——— кнопка «Меню / Закрыть» ——— */
+.menu-btn{display:flex;align-items:center;gap:12px;padding:9px 14px 9px 18px;color:var(--text);
+  border:1px solid var(--line);background:rgba(7,28,23,.42);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  transition:border-color .3s,background .3s}
+.menu-btn:hover{border-color:var(--line-2);background:rgba(12,42,34,.6)}
+.menu-btn-text{position:relative;display:block;height:20px;overflow:hidden}
+.menu-btn-text span{display:block;height:20px;line-height:20px;font-size:14px;font-weight:600;white-space:nowrap;
+  transition:transform .5s var(--ease)}
+.menu-btn-text span:last-child{color:var(--em)}
+.menu-btn-icon{display:grid;place-content:center;width:18px;height:18px;color:var(--em);
+  transition:transform .6s var(--ease)}
+.menu-btn-icon svg{width:16px;height:16px}
+body.nav-open .menu-btn-text span{transform:translateY(-20px)}
+body.nav-open .menu-btn-icon{transform:rotate(315deg)}
+body.nav-open header{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+
+/* ==========================================================================
+   ПОЛНОЭКРАННОЕ МЕНЮ
+   ========================================================================== */
+.nav-overlay{position:fixed;inset:0;z-index:150;visibility:hidden;pointer-events:none}
+.nav-overlay[data-nav="open"]{visibility:visible;pointer-events:auto}
+.nav-scrim{position:absolute;inset:0;background:rgba(2,8,6,.55);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;transition:opacity .5s var(--ease)}
+.nav-overlay[data-nav="open"] .nav-scrim{opacity:1}
+
+.nav-panel{position:absolute;top:0;right:0;bottom:0;width:min(680px,100%);
+  display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.nav-panel-bg{position:absolute;inset:0;z-index:0}
+.backdrop-layer{position:absolute;inset:0;transform:translateX(101%);
+  transition:transform .575s var(--ease)}
+.backdrop-layer.l1{background:rgba(18,226,154,.16)}
+.backdrop-layer.l2{background:rgba(30,142,138,.30)}
+.backdrop-layer.l3{background:rgba(5,20,16,.92);
+  -webkit-backdrop-filter:blur(26px) saturate(1.2);backdrop-filter:blur(26px) saturate(1.2)}
+.nav-overlay[data-nav="open"] .backdrop-layer{transform:translateX(0)}
+.nav-overlay[data-nav="open"] .backdrop-layer.l2{transition-delay:.12s}
+.nav-overlay[data-nav="open"] .backdrop-layer.l3{transition-delay:.24s}
+
+/* фигуры, всплывающие под пунктом при наведении */
+.ambient-shapes{position:absolute;inset:0;overflow:hidden}
+.bg-shape{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:min(560px,86%);height:auto;
+  opacity:0;transition:opacity .35s var(--ease)}
+.bg-shape.active{opacity:1}
+.shape-element{transform-box:fill-box;transform-origin:center;opacity:0}
+.bg-shape.active .shape-element{animation:pop .6s cubic-bezier(.34,1.56,.64,1) both;
+  animation-delay:calc(var(--i,0) * .08s)}
+@keyframes pop{
+  from{opacity:0;transform:scale(.5) rotate(-10deg)}
+  to{opacity:1;transform:scale(1) rotate(0)}
+}
+
+.nav-panel-in{position:relative;z-index:2;padding:96px clamp(24px,5vw,64px) 40px;
+  display:flex;flex-direction:column;justify-content:center;height:100%;gap:clamp(24px,4vh,48px)}
+.nav-list{list-style:none;margin:0;padding:0}
+.nav-item{border-bottom:1px solid rgba(65,201,190,.12)}
+.nav-link{position:relative;display:flex;align-items:baseline;gap:20px;
+  padding:clamp(10px,1.6vh,18px) 12px;overflow:hidden}
+.nav-link em{position:relative;z-index:2;font-family:var(--f-mono);font-style:normal;font-size:12px;
+  letter-spacing:.16em;color:var(--dim);transition:color .3s}
+.nav-link-text{position:relative;z-index:2;display:block;font-family:var(--f-disp);font-weight:700;
+  letter-spacing:var(--track);font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.06;
+  transform:translateY(140%) rotate(10deg);transition:transform .7s var(--ease),color .3s}
+.nav-link-bg{position:absolute;left:0;right:0;top:0;bottom:0;z-index:1;background:var(--em);
+  transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease)}
+.nav-overlay[data-nav="open"] .nav-link-text{transform:none}
+.nav-item:nth-child(1) .nav-link-text{transition-delay:.35s}
+.nav-item:nth-child(2) .nav-link-text{transition-delay:.40s}
+.nav-item:nth-child(3) .nav-link-text{transition-delay:.45s}
+.nav-item:nth-child(4) .nav-link-text{transition-delay:.50s}
+.nav-item:nth-child(5) .nav-link-text{transition-delay:.55s}
+.nav-item:nth-child(6) .nav-link-text{transition-delay:.60s}
+.nav-link:hover .nav-link-bg{transform:scaleY(1)}
+.nav-link:hover .nav-link-text,.nav-link:hover em{color:#04100C}
+
+.nav-foot{display:flex;flex-wrap:wrap;align-items:flex-end;gap:22px 44px;padding-left:12px}
+.nav-foot-col b{display:block;color:var(--dim);margin-bottom:10px}
+.nav-foot-col a{display:block;font-size:15px;color:var(--muted);transition:color .2s}
+.nav-foot-col a:hover{color:var(--em)}
+.nav-foot-col p{font-size:14.5px;color:var(--muted)}
+.nav-foot-cta{margin-left:auto}
+[data-menu-fade]{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.nav-overlay[data-nav="open"] [data-menu-fade]{opacity:1;transform:none}
+.nav-overlay[data-nav="open"] [data-menu-fade]:nth-child(1){transition-delay:.55s}
+.nav-overlay[data-nav="open"] [data-menu-fade]:nth-child(2){transition-delay:.60s}
+.nav-overlay[data-nav="open"] [data-menu-fade]:nth-child(3){transition-delay:.65s}
+.btn-sm{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;font-size:14px;font-weight:600;
+  background:var(--em);color:#04100C;border-radius:2px;transition:transform .2s,box-shadow .2s}
+.btn-sm:hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(18,226,154,.32)}
+
+/* ——— левый рельс ——— */
+.rail{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;
+  align-items:center;gap:16px;color:var(--dim);pointer-events:none}
+.rail span{writing-mode:vertical-rl;font-family:var(--f-mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.rail i{width:1px;height:70px;background:linear-gradient(var(--line-2),transparent)}
+
+/* ==========================  ПЕРВЫЙ ЭКРАН  ========================== */
+/* ==========================================================================
+   ВИДЕО-ФОН: один кадр на всю страницу, живёт под всем контентом
+   ========================================================================== */
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--ink)}
+#bg .bg-media{position:absolute;inset:0;transform:scale(var(--zoom,1));will-change:transform}
+#bg video{position:absolute;inset:0;width:100%;height:100%}
+/* основной слой: на узком экране кадр заполняет всё, на широком — вписан по высоте */
+#bg .bg-main{object-fit:cover;
+  filter:saturate(.58) contrast(1.12) brightness(.66) hue-rotate(-8deg)}
+#bg.bg--wide .bg-main{object-fit:contain}
+/* боковая заливка — та же картинка, размытая до фона */
+#bg .bg-blur{display:none;object-fit:cover;transform:scale(1.18);
+  filter:saturate(.42) contrast(1.02) brightness(.42) hue-rotate(-8deg) blur(30px)}
+#bg.bg--wide .bg-blur{display:block}
+
+/* первый экран: высокая секция + липкий текст = кино при скролле */
+.hero{position:relative;height:230vh;z-index:2}
+.hero-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;
+  padding:104px 0 48px;overflow:hidden}
+.hero-in{transform:translateY(var(--shift,0px));opacity:var(--fade,1);will-change:transform,opacity}
+.scroll-cue{opacity:var(--cue,1)}
+.layer{position:absolute;inset:0;pointer-events:none}
+.l-tint{background:radial-gradient(120% 90% at 62% 32%,rgba(18,226,154,.20),transparent 62%);mix-blend-mode:screen}
+.l-wave{background:linear-gradient(115deg,rgba(30,142,138,.34),transparent 45%);mix-blend-mode:color}
+.l-fade{background:linear-gradient(180deg,rgba(4,16,12,.88) 0%,rgba(4,16,12,.30) 32%,rgba(4,16,12,.56) 76%,rgba(4,16,12,.74) 100%)}
+.hero-sticky::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--ink);opacity:var(--dark,0)}
+.l-scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,.34) 0 1px,transparent 1px 4px);opacity:.5;
+  animation:scan 9s linear infinite}
+@keyframes scan{to{background-position:0 400px}}
+.l-grain{opacity:.055;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  animation:grain 1.1s steps(3) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-6px,4px)}66%{transform:translate(5px,-5px)}}
+
+.hero-in{position:relative;z-index:3;width:min(100% - 40px,var(--maxw));margin-inline:auto;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px}
+.hero-copy{max-width:640px}
+.term{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;padding:8px 14px;
+  background:rgba(4,16,12,.6);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.term .dot{width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 10px var(--em);animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.term span{font-family:var(--f-mono);font-size:12px;color:var(--foam);letter-spacing:.06em}
+.term .caret{display:inline-block;width:8px;height:14px;background:var(--em);margin-left:2px;animation:caret .9s steps(2) infinite;vertical-align:-2px}
+@keyframes caret{50%{opacity:0}}
+
+h1{font-size:clamp(2.4rem,5.4vw,5.2rem);max-width:15ch;text-transform:uppercase}
+h1 .l2{display:block;margin-top:.06em}
+.hero-sub{margin-top:24px;max-width:46ch;font-size:clamp(1.02rem,1.7vw,1.32rem);color:#C9DCD6;font-weight:400}
+.hero-cta{margin-top:34px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px 28px}
+.hero-cta .btn-ghost{margin-top:21px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:19px 30px;font-weight:600;font-size:16.5px;
+  background:var(--em);color:#04100C;overflow:hidden;transition:transform .22s,box-shadow .22s;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(18,226,154,.34)}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transition:left .6s}
+.btn:hover::after{left:130%}
+.btn-ghost{display:inline-flex;align-items:center;gap:9px;font-size:15px;color:var(--muted);border-bottom:1px solid var(--line-2);padding-bottom:3px;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--em);border-color:var(--em)}
+.risk{margin-top:14px;font-size:13.5px;color:var(--dim);max-width:42ch}
+
+.stats{display:flex;flex-direction:column;gap:0;border-left:1px solid var(--line);
+  border-top:0;padding-left:26px;text-align:right}
+.stat{padding:16px 0;border-right:0;margin:0;border-bottom:1px solid var(--line);min-width:190px}
+.stat:last-child{border-bottom:0}
+.stat b{display:block;font-family:var(--f-disp);font-weight:600;font-size:clamp(1.5rem,2.6vw,2.1rem);color:var(--em);line-height:1;letter-spacing:var(--track)}
+.stat i{display:block;margin-top:8px;font-style:normal;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.scroll-cue{position:absolute;right:22px;bottom:34px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--dim)}
+.scroll-cue i{width:1px;height:54px;background:linear-gradient(transparent,var(--em));animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.25;transform:scaleY(.5)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ——— бегущая строка ——— */
+.ticker{border-block:1px solid var(--line);background:rgba(6,27,21,.42);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow:hidden;padding:16px 0}
+.ticker-in{display:flex;gap:0;width:max-content;animation:run 34s linear infinite}
+.ticker:hover .ticker-in{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.ticker-in span{display:inline-flex;align-items:center;gap:22px;padding-inline:22px;font-family:var(--f-mono);
+  font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ticker-in span::after{content:"";width:6px;height:6px;background:var(--em);transform:rotate(45deg);flex:none}
+
+/* ——— секции ——— */
+section{position:relative;z-index:2}
+.sec{padding:clamp(80px,11vw,150px) 0;
+  background:linear-gradient(180deg,
+    rgba(4,16,12,.10) 0%,
+    rgba(4,16,12,.58) 14%,
+    rgba(4,16,12,.66) 50%,
+    rgba(4,16,12,.58) 86%,
+    rgba(4,16,12,.10) 100%)}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:26px;font-family:var(--f-mono);font-size:11.5px;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--em)}
+.eyebrow::after{content:"";height:1px;flex:1;max-width:120px;background:linear-gradient(90deg,var(--line-2),transparent)}
+h2{font-size:clamp(1.85rem,4.4vw,3.5rem);max-width:19ch}
+.lead{margin-top:22px;max-width:56ch;color:var(--muted);font-size:clamp(1rem,1.5vw,1.14rem)}
+
+/* текст, который лежит прямо на видео, — с мягкой тенью, чтобы не спорить с кадром */
+h1,h2,.eyebrow,.lead,.hero-sub,.about-txt p,.trace span,.trace b,
+.step b,.step span,.q button,.q .a p,.three q,.three p,.not-do,.pane .tag,.pane h3{
+  text-shadow:0 2px 20px rgba(4,16,12,.8), 0 1px 4px rgba(4,16,12,.55)}
+
+/* появление */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1);
+  transition-delay:calc(var(--i,0) * 80ms)}
+.rv.in{opacity:1;transform:none}
+
+/* ==========================  БОЛИ  ========================== */
+.pains{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:60px;align-items:start}
+.pains-head{position:sticky;top:120px}
+.msg{position:relative;padding:22px 24px 22px 26px;margin-bottom:16px;
+  background:rgba(7,28,23,.44);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);
+  border:1px solid rgba(65,201,190,.14);border-left:2px solid var(--wave);
+  box-shadow:inset 0 1px 0 rgba(141,240,220,.06);
+  transition:transform .3s,border-color .3s,background .3s}
+.msg:nth-child(even){margin-left:clamp(0px,4vw,54px)}
+.msg:hover{transform:translateX(6px);border-left-color:var(--em);background:rgba(12,42,34,.58)}
+.msg-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-family:var(--f-mono);font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.msg-top b{color:var(--em);font-weight:500}
+.msg q{display:block;font-size:clamp(1.02rem,2vw,1.28rem);color:var(--text);font-weight:500;quotes:"«" "»"}
+.msg small{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+.pain-out{margin-top:44px;padding:30px 32px;border:1px solid var(--line-2);
+  background:rgba(18,226,154,.08);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  font-size:clamp(1.05rem,2vw,1.28rem);line-height:1.45}
+
+/* ==========================  УСЛУГИ  ========================== */
+.svc{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.svc-list{border-right:1px solid var(--line)}
+.svc-tab{display:flex;align-items:center;gap:18px;width:100%;padding:26px 26px 26px 0;text-align:left;
+  border-bottom:1px solid var(--line);color:var(--muted);transition:color .25s,padding .25s,background .25s;position:relative}
+.svc-tab::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--em);transform:scaleY(0);transform-origin:top;transition:transform .3s}
+.svc-tab em{font-family:var(--f-mono);font-size:12px;font-style:normal;color:var(--dim);letter-spacing:.1em}
+.svc-tab b{font-family:var(--f-disp);font-weight:600;font-size:clamp(1.05rem,1.9vw,1.4rem);letter-spacing:-.02em}
+.svc-tab:hover{color:var(--text);padding-left:14px}
+.svc-tab.on{color:var(--text);padding-left:18px;background:linear-gradient(90deg,rgba(18,226,154,.07),transparent)}
+.svc-tab.on::before{transform:scaleY(1)}
+.svc-tab.on em{color:var(--em)}
+.svc-panes{position:relative;padding:34px 0 34px 46px;min-height:420px}
+.pane{display:none;position:relative;z-index:2;animation:fade .5s cubic-bezier(.2,.7,.3,1)}
+.pane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+.pane h3{font-size:clamp(1.4rem,2.7vw,2.05rem);max-width:20ch}
+.pane .tag{margin-top:16px;max-width:52ch;color:var(--muted)}
+.feat{margin:30px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px}
+.feat li{position:relative;padding:16px 18px 16px 38px;font-size:14.8px;color:#CFE2DC;
+  background:rgba(7,28,23,.40);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:inset 0 0 0 1px rgba(65,201,190,.10)}
+.feat li::before{content:"";position:absolute;left:16px;top:23px;width:7px;height:7px;background:var(--em);transform:rotate(45deg)}
+.feat li b{display:block;color:var(--text);font-weight:600;margin-bottom:3px;font-size:15px}
+.pane-foot{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;padding-top:26px;border-top:1px solid var(--line)}
+.price{font-family:var(--f-disp);font-weight:700;font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--em)}
+.price small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:400}
+.not-do{margin-top:26px;font-size:14px;color:var(--dim)}
+.not-do b{color:var(--muted);font-weight:500}
+.node-bg{position:absolute;right:-26px;bottom:40px;width:240px;opacity:.09;z-index:0;pointer-events:none}
+.node-bg .ln{stroke:var(--em);stroke-width:2;fill:none}
+.node-bg circle{fill:var(--em)}
+.node-bg{animation:drift 16s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-18px) rotate(6deg)}}
+
+/* ==========================  ТРИ СЕКУНДЫ  ========================== */
+.three{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(4,16,12,.08),rgba(6,28,23,.62) 16%,rgba(6,28,23,.62) 84%,rgba(4,16,12,.08))}
+.three-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
+.count{display:flex;gap:18px;margin-bottom:30px}
+.count b{font-family:var(--f-disp);font-size:clamp(2.4rem,6vw,4.6rem);line-height:1;color:transparent;
+  -webkit-text-stroke:1.5px var(--em-deep);transition:color .4s,-webkit-text-stroke-color .4s}
+.count b.hit{color:var(--em);-webkit-text-stroke-color:var(--em);text-shadow:0 0 34px rgba(18,226,154,.55)}
+.three q{display:block;font-family:var(--f-disp);font-weight:600;font-size:clamp(1.3rem,2.9vw,2.2rem);line-height:1.22;quotes:"«" "»"}
+.three p{margin-top:24px;color:var(--muted);max-width:48ch}
+.vidframe{position:relative;aspect-ratio:16/10;overflow:hidden;background:#03110D;
+  clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
+.vidframe video,.vidframe img{width:100%;height:100%;object-fit:cover;filter:saturate(.62) contrast(1.1) brightness(.8) hue-rotate(-46deg)}
+.vidframe .l-fade{background:linear-gradient(180deg,transparent 40%,rgba(4,16,12,.72))}
+.vid-tag{position:absolute;left:18px;bottom:16px;z-index:3;font-family:var(--f-mono);font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--foam)}
+.vidframe::after{content:"";position:absolute;inset:0;border:1px solid var(--line-2);pointer-events:none;
+  clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
+
+/* ==========================  КЕЙСЫ  ========================== */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:2px;margin-top:52px}
+.case{position:relative;padding:32px 28px;
+  background:rgba(7,28,23,.44);-webkit-backdrop-filter:blur(20px) saturate(1.25);backdrop-filter:blur(20px) saturate(1.25);
+  box-shadow:inset 0 0 0 1px rgba(65,201,190,.13);
+  transition:transform .35s,background .35s}
+.case:hover{transform:translateY(-6px);background:rgba(13,44,36,.58)}
+.case::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--em),transparent);transform:scaleX(.18);transform-origin:left;transition:transform .4s}
+.case:hover::before{transform:scaleX(1)}
+.case h4{margin:0;font-family:var(--f-disp);font-weight:600;font-size:1.2rem;letter-spacing:-.02em}
+.case .geo{margin-top:8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.case dl{margin:22px 0 0;display:grid;gap:14px}
+.case dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--wave-lt)}
+.case dd{margin:5px 0 0;font-size:14.8px;color:#CADFD8}
+.case .num{display:inline-block;margin-top:20px;padding:8px 14px;background:rgba(18,226,154,.1);
+  border:1px solid var(--line-2);font-family:var(--f-mono);font-size:12px;color:var(--em)}
+
+/* ==========================  ОБО МНЕ  ========================== */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px;align-items:start}
+.photo-slot{position:relative;aspect-ratio:4/5;
+  background:linear-gradient(135deg,rgba(18,226,154,.08),rgba(30,142,138,.06)),rgba(7,30,25,.42);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border:1px dashed var(--line-2);display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
+.photo-slot .mono{color:var(--dim)}
+.photo-slot svg{width:46px;height:46px;margin-inline:auto;opacity:.5}
+.about-txt p{margin-top:20px;color:#C3D8D2}
+.about-txt p:first-of-type{margin-top:0;font-size:clamp(1.1rem,2.1vw,1.4rem);color:var(--text);font-family:var(--f-disp);
+  font-weight:600;line-height:1.28;letter-spacing:-.02em}
+.trace{margin-top:38px;display:grid;gap:0;border-left:1px solid var(--line)}
+.trace div{position:relative;padding:16px 0 16px 28px}
+.trace div::before{content:"";position:absolute;left:-4px;top:24px;width:7px;height:7px;background:var(--wave);transform:rotate(45deg)}
+.trace div:last-child::before{background:var(--em);box-shadow:0 0 12px var(--em)}
+.trace b{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--em);display:block;margin-bottom:4px}
+.trace span{color:var(--muted);font-size:15px}
+
+/* ==========================  ПРОЦЕСС  ========================== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:28px;height:1px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:0;top:28px;height:1px;width:var(--fill,0%);background:var(--em);
+  box-shadow:0 0 12px var(--em);transition:width 1.4s cubic-bezier(.2,.7,.3,1)}
+.step{position:relative;padding:0 22px 0 0}
+.step i{position:relative;z-index:2;display:grid;place-content:center;width:56px;height:56px;font-style:normal;
+  font-family:var(--f-disp);font-weight:700;color:var(--em);border:1px solid var(--line-2);
+  background:rgba(7,28,23,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.step b{display:block;margin-top:20px;font-weight:600;font-size:1.05rem}
+.step span{display:block;margin-top:8px;color:var(--muted);font-size:14.6px}
+
+/* ==========================  ГАРАНТИИ  ========================== */
+.grd{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;margin-top:52px}
+.promise{position:relative;padding:38px 30px;overflow:hidden;
+  background:rgba(8,32,26,.44);-webkit-backdrop-filter:blur(20px) saturate(1.25);backdrop-filter:blur(20px) saturate(1.25);
+  box-shadow:inset 0 0 0 1px rgba(65,201,190,.13)}
+.promise em{position:absolute;right:10px;bottom:-26px;line-height:1;font-style:normal;font-family:var(--f-disp);font-weight:700;
+  font-size:6rem;color:transparent;-webkit-text-stroke:1px rgba(18,226,154,.16)}
+.promise b{display:block;font-family:var(--f-disp);font-weight:600;font-size:1.2rem;letter-spacing:-.02em;max-width:16ch}
+.promise p{margin-top:14px;color:var(--muted);font-size:15px}
+.warranty{margin-top:2px;padding:26px 30px;font-size:15.5px;border:1px solid var(--line-2);
+  background:rgba(18,226,154,.10);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+details{margin-top:2px;padding:20px 30px;background:rgba(7,28,23,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+details summary{cursor:pointer;list-style:none;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:10px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";color:var(--em);font-size:15px}
+details[open] summary::before{content:"–"}
+details ul{margin:16px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+details li{margin-bottom:7px}
+
+/* ==========================  ОТЗЫВЫ  ========================== */
+/* ==========================================================================
+   ЦЕНЫ
+   ========================================================================== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* переключатель валюты */
+.cur-switch{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:44px}
+.cur-label{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--dim);transition:color .3s}
+.cur-label.on{color:var(--text)}
+.cur-toggle{position:relative;width:80px;height:40px;border-radius:999px;flex:none;
+  background:rgba(7,28,23,.5);border:1px solid var(--line-2);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  transition:border-color .3s,background .3s}
+.cur-toggle:hover{background:rgba(12,42,34,.62);border-color:var(--em)}
+.cur-knob{position:absolute;top:50%;left:0;width:32px;height:32px;border-radius:50%;
+  background:var(--em);box-shadow:0 6px 18px rgba(18,226,154,.45);
+  transform:translate(4px,-50%);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.cur-toggle[aria-checked="true"] .cur-knob{transform:translate(44px,-50%)}
+
+/* сетка тарифов */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px;
+  align-items:stretch}
+.plan-wrap{height:100%}
+.plan{position:relative;display:flex;flex-direction:column;height:100%;padding:38px 32px;
+  background:rgba(7,28,23,.46);
+  -webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25);
+  box-shadow:inset 0 0 0 1px rgba(65,201,190,.14),0 30px 60px rgba(0,0,0,.34);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+  transition:transform .4s cubic-bezier(.175,.885,.32,1.275),box-shadow .4s,background .4s}
+.plan:hover{transform:translateY(-8px);background:rgba(12,42,34,.56);
+  box-shadow:inset 0 0 0 1px var(--line-2),0 40px 80px rgba(0,0,0,.5)}
+
+/* центральный тариф: приподнят, парит и светится */
+.plan-wrap--hero{position:relative;z-index:3}
+.plan--hero{background:linear-gradient(150deg,rgba(18,226,154,.14),rgba(7,28,23,.5) 42%);
+  box-shadow:inset 0 0 0 1px rgba(18,226,154,.34),0 30px 70px rgba(0,0,0,.45),0 0 70px rgba(18,226,154,.12);
+  animation:float 6s ease-in-out infinite}
+.plan--hero:hover{box-shadow:inset 0 0 0 1px var(--em),0 40px 90px rgba(0,0,0,.55),0 0 90px rgba(18,226,154,.28)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (min-width:861px){ .plan-wrap--hero{margin-top:-18px} }
+
+.plan-badge{position:absolute;top:-1px;right:-1px;padding:8px 16px;
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:#04100C;background:linear-gradient(100deg,var(--em),var(--wave-lt));
+  clip-path:polygon(14px 0,100% 0,100% 100%,0 100%)}
+.plan h3{font-size:1.25rem;letter-spacing:.02em}
+.plan-tag{margin-top:12px;min-height:48px;font-size:14.5px;color:var(--muted)}
+.plan-price{display:flex;align-items:baseline;gap:8px;margin-top:26px}
+.plan-price .mono{color:var(--dim)}
+.price-value{font-family:var(--f-disp);font-weight:700;font-size:clamp(2.4rem,4.4vw,3.2rem);
+  line-height:1;letter-spacing:var(--track);color:var(--text);
+  transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.plan--hero .price-value{color:var(--em);font-size:clamp(2.7rem,5vw,3.6rem)}
+.price-value.swap{opacity:0;transform:translateY(-10px)}
+.cur-sign{font-family:var(--f-disp);font-weight:700;font-size:1.5rem;color:var(--muted)}
+.plan--hero .cur-sign{color:var(--em)}
+.plan-term{margin-top:12px;color:var(--dim)}
+
+.plan-feat{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;flex:1}
+.plan-feat li{position:relative;padding-left:30px;font-size:14.6px;color:#CFE2DC}
+.plan-feat li b{font-weight:600;color:var(--text)}
+.plan-feat li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;
+  background-repeat:no-repeat;background-position:center;background-size:13px}
+.plan-feat li.yes::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312E29A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E")}
+.plan--hero .plan-feat li.yes::before{border-radius:50%;background-color:rgba(18,226,154,.16)}
+.plan-feat li.no{color:var(--dim)}
+.plan-feat li.no::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E7A72' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M20 12H4'/%3E%3C/svg%3E")}
+
+.plan-btn{display:flex;align-items:center;justify-content:center;margin-top:32px;padding:17px 20px;
+  font-weight:600;letter-spacing:.01em;color:var(--text);
+  background:rgba(255,255,255,.07);border:1px solid var(--line-2);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:background .3s,border-color .3s,transform .3s,box-shadow .3s}
+.plan-btn:hover{background:rgba(255,255,255,.14);border-color:var(--em);transform:translateY(-2px)}
+.plan-btn--hero{background:var(--em);border-color:var(--em);color:#04100C}
+.plan-btn--hero:hover{background:#3BF0B2;transform:translateY(-2px) scale(1.02);
+  box-shadow:0 14px 34px rgba(18,226,154,.4)}
+
+.plans-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-top:56px;
+  padding-bottom:14px;border-bottom:1px solid var(--line)}
+.plans-head b{color:var(--em);letter-spacing:.2em}
+.plans-head span{font-size:14.5px;color:var(--muted)}
+.plans-head + .plans{margin-top:26px}
+.plan-unit{margin-top:10px;color:var(--dim)}
+.plan-unit b{color:var(--muted);font-weight:500}
+.plan-unit .cur-sign{font-family:var(--f-mono);font-size:11px;color:var(--dim);font-weight:400}
+.plan--hero .plan-unit b,.plan--hero .plan-unit .cur-sign{color:var(--foam)}
+.plans-note{margin-top:30px;padding:22px 26px;font-size:14.6px;color:var(--muted);
+  background:rgba(7,28,23,.42);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:inset 0 0 0 1px rgba(65,201,190,.12)}
+.plans-note b{color:var(--text);font-weight:600}
+.plans-foot{margin-top:26px;text-align:center;color:var(--muted);font-size:15.5px}
+.plans-foot a{color:var(--em);border-bottom:1px solid var(--line-2)}
+.plans-foot a:hover{border-color:var(--em)}
+
+/* ——— карточка отзыва ——— */
+.rev{padding:24px 24px;background:rgba(6,25,21,.68);
+  -webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);
+  box-shadow:inset 0 0 0 1px rgba(65,201,190,.14);
+  transition:box-shadow .35s,background .35s}
+.rev:hover{background:rgba(13,44,36,.62);box-shadow:inset 0 0 0 1px var(--line-2),0 20px 50px rgba(0,0,0,.35)}
+.rev q{display:block;font-size:15.5px;line-height:1.5;color:#DEEEE9}
+.rev .who{margin-top:20px;display:flex;align-items:center;gap:12px}
+.rev .who img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
+.rev .who .mark{width:42px;height:42px;flex:none;display:grid;place-content:center;
+  border:1px solid var(--line-2);background:rgba(18,226,154,.07)}
+.rev .who .mark svg{width:20px;height:20px}
+.rev .who b{display:block;font-size:14.5px}
+.rev .who i{display:block;font-style:normal;font-family:var(--f-mono);font-size:10.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:3px}
+.demo-note{display:inline-block;margin-top:20px;padding:7px 12px;color:#F0C86A;
+  border:1px dashed rgba(240,200,106,.42);background:rgba(240,200,106,.07)}
+
+/* ——— 3D-карусель отзывов ——— */
+.rev3d{position:relative;margin-top:56px;height:min(80vh,780px);overflow:hidden;perspective:1200px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent),
+                     linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent),
+             linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-composite:intersect}
+.rev3d-stage{position:absolute;top:-18%;left:-10%;width:120%;height:136%;
+  display:flex;gap:18px;transform-style:preserve-3d;
+  transform:rotateX(16deg) rotateY(-9deg) rotateZ(14deg) translateZ(-70px)}
+.rev-col{flex:1 1 0;min-width:0;overflow:hidden}
+.rev-track{display:flex;flex-direction:column;gap:18px;
+  animation:marq var(--dur,46s) linear infinite;will-change:transform}
+.rev-col[data-dir="up"] .rev-track{animation-direction:reverse}
+.rev3d:hover .rev-track{animation-play-state:paused}
+@keyframes marq{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(0,calc(-50% - 9px),0)}   /* половина трека + половина зазора = бесшовный стык */
+}
+
+/* ==========================  FAQ  ========================== */
+.faq{margin-top:52px;padding:0 30px;
+  background:rgba(7,28,23,.42);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);
+  box-shadow:inset 0 0 0 1px rgba(65,201,190,.12)}
+.q:first-child{border-top:0}
+.q{border-bottom:1px solid var(--line)}
+.q button{display:flex;align-items:flex-start;gap:20px;width:100%;padding:26px 0;text-align:left;
+  font-family:var(--f-disp);font-weight:600;font-size:clamp(1rem,1.9vw,1.22rem);letter-spacing:-.02em;
+  transition:color .25s}
+.q button:hover{color:var(--em)}
+.q button i{flex:none;width:22px;height:22px;margin-top:4px;position:relative}
+.q button i::before,.q button i::after{content:"";position:absolute;background:var(--em);transition:transform .3s}
+.q button i::before{left:0;top:10px;width:22px;height:2px}
+.q button i::after{left:10px;top:0;width:2px;height:22px}
+.q.open button i::after{transform:scaleY(0)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.3,1)}
+.q .a p{padding:0 0 28px 42px;color:var(--muted);max-width:74ch}
+
+/* ==========================  ФИНАЛ  ========================== */
+.final{position:relative;overflow:hidden;text-align:center;padding:clamp(90px,13vw,170px) 0;
+  background:radial-gradient(115% 85% at 50% 48%,rgba(4,16,12,.90),rgba(4,16,12,.62))}
+.final-in{position:relative;z-index:3}
+.final h2{margin-inline:auto;max-width:16ch;font-size:clamp(2rem,5.4vw,4rem)}
+.final .lead{margin-inline:auto;text-align:center}
+.final .hero-cta{justify-content:center;margin-top:40px}
+.final .risk{margin-inline:auto;text-align:center;color:#9DB4AC}
+.final .btn-ghost{color:#BCD3CC}
+
+/* ==========================  ПОДВАЛ  ========================== */
+footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:56px 0 120px;background:rgba(3,11,9,.62);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.ft{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
+.ft-col b{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.ft-col a,.ft-col p{display:block;color:var(--muted);font-size:14.5px;margin-bottom:9px;transition:color .2s}
+.ft-col a:hover{color:var(--em)}
+.ft-bot{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;
+  gap:14px;justify-content:space-between;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--dim)}
+
+/* ——— мобильная липкая кнопка ——— */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:110;display:none;gap:2px;padding:10px;
+  background:rgba(4,16,12,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.sticky-cta a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;font-weight:600;font-size:15px}
+.sticky-cta .p{background:var(--em);color:#04100C}
+.sticky-cta .s{border:1px solid var(--line-2);color:var(--foam);background:rgba(7,28,23,.5)}
+
+/* ==========================  АДАПТИВ  ========================== */
+@media (max-width:1080px){
+  .rail{display:none}
+  .hero-in{grid-template-columns:1fr;gap:24px;align-content:center}
+  .hero-copy{max-width:none}
+  .stats{flex-direction:row;flex-wrap:wrap;border-left:0;border-top:1px solid var(--line);
+    padding-left:0;text-align:left}
+  .stat{min-width:0;padding:16px 26px 8px 0;margin-right:26px;border-bottom:0;
+    border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0;margin-right:0}
+  .rev-col:nth-child(4){display:none}
+  .plans{grid-template-columns:1fr;gap:16px;max-width:620px;margin-inline:auto}
+  .plan-wrap--hero{margin-top:0}
+  .plan--hero{animation:none}
+  .rev3d-stage{transform:rotateX(14deg) rotateY(-8deg) rotateZ(14deg) translateZ(-60px)}
+  .pains{grid-template-columns:1fr;gap:34px}
+  .pains-head{position:static}
+  .three-grid{grid-template-columns:1fr;gap:40px}
+  .about{grid-template-columns:1fr;gap:36px}
+  .photo-slot{max-width:360px}
+}
+@media (max-width:860px){
+  .hd-right .btn-sm{display:none}          /* внизу и так липкая кнопка */
+  .nav-panel{width:100%}
+  .nav-panel-in{padding:88px 24px 32px}
+  .nav-foot{gap:18px 26px}
+  .nav-foot-cta{margin-left:0;width:100%;justify-content:center}
+  .svc{grid-template-columns:1fr;border-top:0}
+  .svc-list{border-right:0;border-top:1px solid var(--line)}
+  .svc-panes{padding:0 0 30px;min-height:0}
+  .svc-tab{padding-right:14px}
+  .svc-tab.on{padding-left:14px}
+  .pane{padding-top:10px}
+  .node-bg{display:none}
+  .stats{margin-top:36px}
+  .stat{padding:16px 18px 6px 0;margin-right:18px}
+  .steps::before,.steps::after{display:none}
+  .step{padding:0 0 26px}
+  .sticky-cta{display:flex}
+  .hero{height:170vh}
+  .hero-sticky{padding-bottom:88px}
+  footer{padding-bottom:110px}
+  .scroll-cue{display:none}
+  .msg:nth-child(even){margin-left:0}
+  .rev-col:nth-child(3){display:none}
+  .rev3d{height:min(72vh,620px);margin-top:40px}
+  .rev3d-stage{top:-14%;left:-4%;width:108%;height:130%;gap:12px;
+    transform:rotateX(10deg) rotateY(-5deg) rotateZ(8deg) translateZ(-20px)}
+  .rev-track{gap:12px}
+  @keyframes marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(-50% - 6px),0)}}
+  .rev{padding:20px 18px;background:rgba(6,25,21,.74)}
+  .rev q{font-size:14.8px}
+  /* на телефоне блюр слабее (дешевле для GPU), плотность чуть выше */
+  .msg,.case,.rev,.promise,.feat li,details,.faq{
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    background:rgba(7,28,23,.58)}
+  .sec{background:linear-gradient(180deg,
+    rgba(4,16,12,.12) 0%,rgba(4,16,12,.64) 12%,rgba(4,16,12,.70) 50%,rgba(4,16,12,.64) 88%,rgba(4,16,12,.12) 100%)}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  h1{font-size:2.05rem;line-height:1.04}
+  .hero-sub{font-size:.97rem;margin-top:16px}
+  .hero-in{gap:18px}
+  .hero-cta{margin-top:22px;gap:10px 20px}
+  .hero-cta .btn-ghost{margin-top:4px}
+  .risk{margin-top:10px;font-size:12.5px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .stat{padding:11px 8px 9px 0;margin:0;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{font-size:clamp(.9rem,4vw,1.1rem);white-space:nowrap;letter-spacing:0}
+  .stat i{font-size:8.5px;letter-spacing:.06em;margin-top:5px;line-height:1.25}
+  .btn{padding:15px 20px;font-size:15px}
+  .term span{font-size:11px}
+  .promise em{font-size:4.4rem}
+  /* отзывы: одна колонка, наклон почти убран — иначе текст режется по краям */
+  .rev-col:nth-child(n+2){display:none}
+  .rev3d{height:min(68vh,540px)}
+  .rev3d-stage{top:-10%;left:0;width:100%;height:122%;
+    transform:rotateX(9deg) rotateY(0deg) rotateZ(0deg) translateZ(0)}
+  .rev3d{-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
+         mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+  .rev{padding:20px;background:rgba(6,25,21,.78)}
+  .rev q{font-size:15px}
+}
+
+/* ——— запасной вариант для браузеров без backdrop-filter ——— */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .msg,.case,.rev,.promise,.feat li,details,.faq,.pain-out,.warranty{background:rgba(6,24,20,.88)}
+  header.solid{background:rgba(4,16,12,.94)}
+  footer{background:rgba(3,11,9,.94)}
+  .ticker{background:rgba(6,27,21,.9)}
+  .sticky-cta{background:rgba(4,16,12,.96)}
+}
+
+/* ——— доступность / без анимаций ——— */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero{height:auto}
+  .nav-link-text{transform:none}
+  .backdrop-layer{transform:translateX(0)}
+  [data-menu-fade]{opacity:1;transform:none}
+  .bg-shape.active .shape-element{animation:none;opacity:1}
+  .rev3d{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .rev3d-stage{position:static;width:100%;height:auto;transform:none;flex-wrap:wrap}
+  .rev-col{overflow:visible}
+  .rev-track{animation:none}
+  .plan--hero{animation:none}
+  .price-value{transition:none}
+  .rev-col:nth-child(n+3){display:none}
+  .hero-sticky{position:static;min-height:100svh;height:auto}
+  #bg .bg-media{transform:none}
+  .hero-in{transform:none;opacity:1}
+  .rv{opacity:1;transform:none}
+  .l-scan,.l-grain{display:none}
+}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="glow" aria-hidden="true"></div>
+
+<!-- ============ ВИДЕО-ФОН ВСЕГО ЛЕНДИНГА ============ -->
+<div id="bg" aria-hidden="true">
+  <div class="bg-media">
+    <!-- размытая копия заполняет поля по бокам: ролик вертикальный, экран широкий -->
+    <video id="heroVidBlur" class="bg-blur" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <video id="heroVid" class="bg-main" muted loop playsinline preload="auto" poster="assets/hero2-poster.jpg"
+           data-full="assets/hero2.mp4" data-lite="assets/hero2-lite.mp4"></video>
+  </div>
+  <div class="layer l-tint"></div>
+  <div class="layer l-wave"></div>
+  <div class="layer l-scan"></div>
+  <div class="layer l-grain"></div>
+</div>
+
+<!-- ============================ ШАПКА ============================ -->
+<header id="hdr">
+  <div class="wrap hd">
+    <a href="#top" class="logo" aria-label="bontik911 — на главную">
+      <svg viewBox="0 0 76 76" aria-hidden="true">
+        <line class="ln" x1="28" y1="26" x2="28" y2="54"/>
+        <line class="ln" x1="28" y1="26" x2="54" y2="40"/>
+        <line class="ln" x1="28" y1="54" x2="54" y2="40"/>
+        <circle class="nd" cx="28" cy="26" r="5"/>
+        <circle class="nd" cx="28" cy="54" r="5"/>
+        <circle class="nd" cx="54" cy="40" r="7"/>
+      </svg>
+      bontik911
+    </a>
+    <div class="hd-right">
+      <a href="#" data-tg class="btn-sm">Написать в Telegram</a>
+
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navOverlay">
+        <span class="menu-btn-text"><span>Меню</span><span>Закрыть</span></span>
+        <span class="menu-btn-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none">
+            <path d="M7.33333 16L7.33333 0L8.66667 0L8.66667 16L7.33333 16Z" fill="currentColor"/>
+            <path d="M16 8.66667L0 8.66667L0 7.33333L16 7.33333L16 8.66667Z" fill="currentColor"/>
+            <path d="M6 7.33333L7.33333 7.33333L7.33333 6C7.33333 6.73637 6.73638 7.33333 6 7.33333Z" fill="currentColor"/>
+            <path d="M10 7.33333L8.66667 7.33333L8.66667 6C8.66667 6.73638 9.26362 7.33333 10 7.33333Z" fill="currentColor"/>
+            <path d="M6 8.66667L7.33333 8.66667L7.33333 10C7.33333 9.26362 6.73638 8.66667 6 8.66667Z" fill="currentColor"/>
+            <path d="M10 8.66667L8.66667 8.66667L8.66667 10C8.66667 9.26362 9.26362 8.66667 10 8.66667Z" fill="currentColor"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ ПОЛНОЭКРАННОЕ МЕНЮ ============================ -->
+<div class="nav-overlay" id="navOverlay" data-nav="closed">
+  <div class="nav-scrim" data-nav-close></div>
+
+  <nav class="nav-panel" aria-label="Основное меню">
+    <div class="nav-panel-bg" aria-hidden="true">
+      <span class="backdrop-layer l1"></span>
+      <span class="backdrop-layer l2"></span>
+      <span class="backdrop-layer l3"></span>
+
+      <div class="ambient-shapes">
+        <!-- 01 — узлы и связи -->
+        <svg class="bg-shape bg-shape-1" viewBox="0 0 400 400" fill="none">
+          <circle class="shape-element" style="--i:0" cx="80" cy="120" r="40" fill="rgba(18,226,154,.16)"/>
+          <circle class="shape-element" style="--i:1" cx="300" cy="80" r="60" fill="rgba(30,142,138,.14)"/>
+          <circle class="shape-element" style="--i:2" cx="200" cy="300" r="80" fill="rgba(65,201,190,.10)"/>
+          <circle class="shape-element" style="--i:3" cx="350" cy="280" r="30" fill="rgba(18,226,154,.18)"/>
+        </svg>
+        <!-- 02 — волна -->
+        <svg class="bg-shape bg-shape-2" viewBox="0 0 400 400" fill="none">
+          <path class="shape-element" style="--i:0" d="M0 200 Q100 100, 200 200 T 400 200" stroke="rgba(18,226,154,.20)" stroke-width="60" fill="none"/>
+          <path class="shape-element" style="--i:1" d="M0 280 Q100 180, 200 280 T 400 280" stroke="rgba(30,142,138,.16)" stroke-width="40" fill="none"/>
+        </svg>
+        <!-- 03 — сетка -->
+        <svg class="bg-shape bg-shape-3" viewBox="0 0 400 400" fill="none">
+          <circle class="shape-element" style="--i:0" cx="50" cy="50" r="8" fill="rgba(18,226,154,.30)"/>
+          <circle class="shape-element" style="--i:1" cx="150" cy="50" r="8" fill="rgba(65,201,190,.30)"/>
+          <circle class="shape-element" style="--i:2" cx="250" cy="50" r="8" fill="rgba(30,142,138,.30)"/>
+          <circle class="shape-element" style="--i:3" cx="350" cy="50" r="8" fill="rgba(18,226,154,.30)"/>
+          <circle class="shape-element" style="--i:2" cx="100" cy="150" r="12" fill="rgba(65,201,190,.26)"/>
+          <circle class="shape-element" style="--i:3" cx="200" cy="150" r="12" fill="rgba(30,142,138,.26)"/>
+          <circle class="shape-element" style="--i:4" cx="300" cy="150" r="12" fill="rgba(18,226,154,.26)"/>
+          <circle class="shape-element" style="--i:3" cx="50" cy="250" r="10" fill="rgba(30,142,138,.30)"/>
+          <circle class="shape-element" style="--i:4" cx="150" cy="250" r="10" fill="rgba(18,226,154,.30)"/>
+          <circle class="shape-element" style="--i:5" cx="250" cy="250" r="10" fill="rgba(65,201,190,.30)"/>
+          <circle class="shape-element" style="--i:6" cx="350" cy="250" r="10" fill="rgba(30,142,138,.30)"/>
+          <circle class="shape-element" style="--i:5" cx="100" cy="350" r="6" fill="rgba(18,226,154,.30)"/>
+          <circle class="shape-element" style="--i:6" cx="200" cy="350" r="6" fill="rgba(65,201,190,.30)"/>
+          <circle class="shape-element" style="--i:7" cx="300" cy="350" r="6" fill="rgba(30,142,138,.30)"/>
+        </svg>
+        <!-- 04 — пятна -->
+        <svg class="bg-shape bg-shape-4" viewBox="0 0 400 400" fill="none">
+          <path class="shape-element" style="--i:0" d="M100 100 Q150 50, 200 100 Q250 150, 200 200 Q150 250, 100 200 Q50 150, 100 100" fill="rgba(18,226,154,.13)"/>
+          <path class="shape-element" style="--i:1" d="M250 200 Q300 150, 350 200 Q400 250, 350 300 Q300 350, 250 300 Q200 250, 250 200" fill="rgba(65,201,190,.11)"/>
+        </svg>
+        <!-- 05 — диагонали -->
+        <svg class="bg-shape bg-shape-5" viewBox="0 0 400 400" fill="none">
+          <line class="shape-element" style="--i:0" x1="0" y1="100" x2="300" y2="400" stroke="rgba(18,226,154,.16)" stroke-width="30"/>
+          <line class="shape-element" style="--i:1" x1="100" y1="0" x2="400" y2="300" stroke="rgba(30,142,138,.13)" stroke-width="25"/>
+          <line class="shape-element" style="--i:2" x1="200" y1="0" x2="400" y2="200" stroke="rgba(65,201,190,.11)" stroke-width="20"/>
+        </svg>
+        <!-- 06 — кольца -->
+        <svg class="bg-shape bg-shape-6" viewBox="0 0 400 400" fill="none">
+          <circle class="shape-element" style="--i:0" cx="200" cy="200" r="60" stroke="rgba(18,226,154,.22)" stroke-width="18"/>
+          <circle class="shape-element" style="--i:1" cx="200" cy="200" r="120" stroke="rgba(30,142,138,.16)" stroke-width="14"/>
+          <circle class="shape-element" style="--i:2" cx="200" cy="200" r="180" stroke="rgba(65,201,190,.11)" stroke-width="10"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="nav-panel-in">
+      <ul class="nav-list">
+        <li class="nav-item" data-shape="1"><a href="#services" class="nav-link"><em>01</em><span class="nav-link-text">Услуги</span><i class="nav-link-bg"></i></a></li>
+        <li class="nav-item" data-shape="2"><a href="#cases" class="nav-link"><em>02</em><span class="nav-link-text">Кейсы</span><i class="nav-link-bg"></i></a></li>
+        <li class="nav-item" data-shape="3"><a href="#about" class="nav-link"><em>03</em><span class="nav-link-text">Обо мне</span><i class="nav-link-bg"></i></a></li>
+        <li class="nav-item" data-shape="4"><a href="#pricing" class="nav-link"><em>04</em><span class="nav-link-text">Цены</span><i class="nav-link-bg"></i></a></li>
+        <li class="nav-item" data-shape="5"><a href="#guarantees" class="nav-link"><em>05</em><span class="nav-link-text">Гарантии</span><i class="nav-link-bg"></i></a></li>
+        <li class="nav-item" data-shape="6"><a href="#faq" class="nav-link"><em>06</em><span class="nav-link-text">Вопросы</span><i class="nav-link-bg"></i></a></li>
+      </ul>
+
+      <div class="nav-foot">
+        <div class="nav-foot-col" data-menu-fade>
+          <b class="mono">связь</b>
+          <a href="#" data-tg>Telegram</a>
+          <a href="#" data-ig>Instagram</a>
+        </div>
+        <div class="nav-foot-col" data-menu-fade>
+          <b class="mono">где я</b>
+          <p>Банско, Болгария<br>отвечаю в тот же день</p>
+        </div>
+        <a href="#contact" class="btn-sm nav-foot-cta" data-menu-fade>Разобрать задачу — бесплатно</a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<div class="rail" aria-hidden="true">
+  <span>Bansko · BG</span><i></i><span id="railpct">00 %</span>
+</div>
+
+<!-- ============================ ПЕРВЫЙ ЭКРАН ============================ -->
+<main id="top">
+<section class="hero" id="hero">
+ <div class="hero-sticky">
+  <div class="layer l-fade"></div>
+
+  <div class="hero-in">
+    <div class="hero-copy">
+      <div class="term rv in">
+        <i class="dot"></i>
+        <span id="typed"></span><i class="caret"></i>
+      </div>
+
+      <h1 class="rv in" style="--i:1">
+        Пока ты спишь,
+        <span class="l2">клиент <span class="stroke-txt">уходит к другому</span></span>
+      </h1>
+
+      <p class="hero-sub rv in" style="--i:2">
+        Заявка приходит в 23:40. Ты открываешь телефон в 9 утра — и она уже остыла.
+        Сайт, бот и автоматизация закрывают эти десять часов за тебя.
+      </p>
+
+      <div class="hero-cta rv in" style="--i:3">
+        <div>
+          <a href="#" data-tg class="btn">Разобрать мою задачу — бесплатно
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="2"/></svg>
+          </a>
+          <p class="risk">20 минут созвона. Уйдёшь с планом действий, даже если не закажешь.</p>
+        </div>
+        <a href="#" data-ig class="btn-ghost">или напиши в Instagram</a>
+      </div>
+    </div>
+
+    <div class="stats rv in" style="--i:4">
+      <div class="stat"><b data-count="2000000" data-fmt="space">0</b><i>просмотров на ролик</i></div>
+      <div class="stat"><b data-count="4">0</b><i>страны в портфолио</i></div>
+      <div class="stat"><b data-count="3">0</b><i>дня — и сайт готов</i></div>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true"><span class="mono">скролл</span><i></i></div>
+ </div>
+</section>
+
+<!-- ============================ БЕГУЩАЯ СТРОКА ============================ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-in">
+    <span>2 000 000 просмотров на один ролик</span><span>проекты в 4 странах</span><span>сайт за 3 дня</span>
+    <span>ответ в тот же день</span><span>код и доступы — твои</span><span>без конструкторов и абонплаты</span>
+    <span>2 000 000 просмотров на один ролик</span><span>проекты в 4 странах</span><span>сайт за 3 дня</span>
+    <span>ответ в тот же день</span><span>код и доступы — твои</span><span>без конструкторов и абонплаты</span>
+  </div>
+</div>
+
+<!-- ============================ БОЛИ ============================ -->
+<section class="sec" id="pains">
+  <div class="wrap pains">
+    <div class="pains-head rv">
+      <div class="eyebrow">[ 01 / знакомо? ]</div>
+      <h2>Заявки у тебя уже есть. Они просто теряются</h2>
+      <p class="lead">
+        Шесть ситуаций, в которых ты узнаешь свой день. Каждая стоит денег — просто счёт приходит не сразу.
+      </p>
+    </div>
+
+    <div class="pains-list">
+      <article class="msg rv" style="--i:0">
+        <div class="msg-top"><b>23:47</b><span>Instagram Direct</span></div>
+        <q>Здравствуйте, а сколько стоит и есть ли время на завтра?</q>
+        <small>Ты ответил в 9 утра. К этому времени человек написал ещё двоим.</small>
+      </article>
+      <article class="msg rv" style="--i:1">
+        <div class="msg-top"><b>18:02</b><span>запись сорвалась</span></div>
+        <q>Ой, я забыл, что записан. Можно перенести?</q>
+        <small>Слот пустой, время потеряно. Напоминание никто не отправил.</small>
+      </article>
+      <article class="msg rv" style="--i:2">
+        <div class="msg-top"><b>×10 в день</b><span>один и тот же вопрос</span></div>
+        <q>А где вы находитесь? А сколько по времени? А как оплатить?</q>
+        <small>Десять одинаковых ответов вручную — это час твоей жизни каждый день.</small>
+      </article>
+      <article class="msg rv" style="--i:3">
+        <div class="msg-top"><b>ссылка</b><span>вместо сайта</span></div>
+        <q>Скиньте что-нибудь посмотреть про вас</q>
+        <small>Ты кидаешь инстаграм и немного стесняешься. Серьёзный клиент оценивает по этой ссылке.</small>
+      </article>
+      <article class="msg rv" style="--i:4">
+        <div class="msg-top"><b>полгода</b><span>контент</span></div>
+        <q>Надо начать снимать видео</q>
+        <small>Ты это знаешь. И не снимаешь. А конкуренты снимают.</small>
+      </article>
+      <article class="msg rv" style="--i:5">
+        <div class="msg-top"><b>?</b><span>аналитика</span></div>
+        <q>Реклама вроде работает. Или не работает</q>
+        <small>Проверить нечем: счётчиков нет, заявки нигде не считаются.</small>
+      </article>
+
+      <p class="pain-out rv">
+        Каждая из этих проблем решается <b class="em">один раз и навсегда</b>. Не силой воли и не «начну с понедельника» —
+        а системой, которая работает без тебя.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ УСЛУГИ ============================ -->
+<!-- ⚠️ ЦЕНЫ: проверь все четыре значения .price перед публикацией (файл price-list.md) -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">[ 02 / что я делаю ]</div>
+      <h2>Четыре инструмента. Один результат — клиент доходит до тебя</h2>
+      <p class="lead">Можно взять один, можно связать всё в систему: сайт приводит, бот записывает, автоматизация ведёт, видео нагоняет трафик.</p>
+    </div>
+
+    <div class="svc rv">
+      <div class="svc-list" role="tablist" aria-label="Услуги">
+        <button class="svc-tab on" role="tab" aria-selected="true" aria-controls="p1" id="t1"><em>01</em><b>Сайты и лендинги</b></button>
+        <button class="svc-tab" role="tab" aria-selected="false" aria-controls="p2" id="t2"><em>02</em><b>Telegram-боты</b></button>
+        <button class="svc-tab" role="tab" aria-selected="false" aria-controls="p3" id="t3"><em>03</em><b>ИИ-агенты и автоматизация</b></button>
+        <button class="svc-tab" role="tab" aria-selected="false" aria-controls="p4" id="t4"><em>04</em><b>AI-видео и дрон</b></button>
+      </div>
+
+      <div class="svc-panes">
+        <svg class="node-bg" viewBox="0 0 120 100" aria-hidden="true">
+          <line class="ln" x1="20" y1="20" x2="20" y2="76"/><line class="ln" x1="20" y1="20" x2="86" y2="48"/>
+          <line class="ln" x1="20" y1="76" x2="86" y2="48"/><line class="ln" x1="20" y1="20" x2="20" y2="4"/>
+          <circle cx="20" cy="20" r="7"/><circle cx="20" cy="76" r="7"/><circle cx="86" cy="48" r="10"/><circle cx="20" cy="3" r="4"/>
+        </svg>
+
+        <!-- 01 -->
+        <div class="pane on" id="p1" role="tabpanel" aria-labelledby="t1">
+          <h3>Сайт, на который не стыдно вести клиента</h3>
+          <p class="tag">Не конструктор и не шаблон. Собираю вручную — поэтому грузится за секунду и выглядит так, как больше ни у кого.</p>
+          <ul class="feat">
+            <li><b>Открывается мгновенно</b>Одна страница без тяжёлых движков. Никто не уходит на четвёртой секунде</li>
+            <li><b>Телефон = компьютер</b>80% клиентов зайдут с телефона. Проверяю на реальных устройствах</li>
+            <li><b>До четырёх языков</b>UA · RU · EN · DE с переключателем. Один сайт вместо четырёх</li>
+            <li><b>Заявки в Telegram</b>Форма отправлена — уведомление у тебя за секунду. Копия в Google-таблицу</li>
+            <li><b>Запись прямо на сайте</b>Клиент выбирает время сам, без переписки</li>
+            <li><b>Готов к рекламе</b>Analytics и Pixel стоят сразу — запускай трафик хоть завтра</li>
+          </ul>
+          <div class="pane-foot">
+            <div class="price">от 400 €<small>срок 3–7 дней</small></div>
+            <a href="#" data-tg class="btn-ghost">Получить смету за 24 часа</a>
+          </div>
+          <p class="not-do"><b>Не делаю:</b> магазины на 500 товаров, личные кабинеты, SEO-продвижение, правки чужого сайта на конструкторе.</p>
+        </div>
+
+        <!-- 02 -->
+        <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+          <h3>Бот записывает клиентов, пока ты работаешь</h3>
+          <p class="tag">Не автоответчик с меню из трёх кнопок. Помощник с базой клиентов, записью, напоминаниями и админкой.</p>
+          <ul class="feat">
+            <li><b>Ведёт диалог по шагам</b>Спрашивает по одному, запоминает ответы, доводит до записи</li>
+            <li><b>Записывает на услугу</b>Показывает свободное время, подтверждает, уведомляет тебя</li>
+            <li><b>Напоминает о визите</b>За день и за час. Неявки падают без единого твоего действия</li>
+            <li><b>Ведёт базу клиентов</b>История: когда обращался, что заказывал, на что записан</li>
+            <li><b>Принимает оплату</b>Клиент шлёт скриншот перевода — он привязан к заявке, ничего не теряется</li>
+            <li><b>Рассылки и админка</b>Одно сообщение → вся база. Тексты меняешь сам, без программиста</li>
+          </ul>
+          <div class="pane-foot">
+            <div class="price">от 500 €<small>срок 3 дня – 3 недели</small></div>
+            <a href="#" data-tg class="btn-ghost">Обсудить сценарий бота</a>
+          </div>
+          <p class="not-do"><b>Границы честно:</b> бот ведёт по сценарию и передаёт сложные случаи человеку. Первые недели нужны правки — живые клиенты пишут не то, что предусмотришь. Это входит в стоимость.</p>
+        </div>
+
+        <!-- 03 -->
+        <div class="pane" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+          <h3>Рутина, которая делается сама</h3>
+          <p class="tag">Заявка приходит — и дальше всё едет без тебя: попадает в таблицу, получает ответ, ставит напоминание, возвращает клиента через неделю.</p>
+          <ul class="feat">
+            <li><b>Заявка → карточка</b>Из формы, директа и бота в одно место. Ничего не теряется в переписках</li>
+            <li><b>Ответ за секунду</b>Первое сообщение уходит мгновенно — даже если ты спишь</li>
+            <li><b>Напоминания и возвраты</b>«Прошёл месяц с визита» — сообщение уходит само</li>
+            <li><b>Документы и отчёты</b>Сметы, счета, таблицы собираются автоматически</li>
+            <li><b>ИИ-агент на твоих текстах</b>Отвечает на вопросы по твоему прайсу, а не выдумывает</li>
+            <li><b>Отчёт раз в неделю</b>Сколько заявок, откуда пришли, сколько дошло до оплаты</li>
+          </ul>
+          <div class="pane-foot">
+            <div class="price">от 450 €<small>срок от 4 дней</small></div>
+            <a href="#" data-tg class="btn-ghost">Узнать, что можно автоматизировать</a>
+          </div>
+          <p class="not-do"><b>Бесплатно на старте:</b> покажу 3–5 точек, где ты прямо сейчас теряешь время. Без обязательств.</p>
+        </div>
+
+        <!-- 04 -->
+        <div class="pane" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+          <h3>Ты знаешь, что нужно снимать. И не снимаешь уже полгода</h3>
+          <p class="tag">Беру контент на себя. Без съёмочной группы, актёров и студии — от тебя нужно только «ок».</p>
+          <ul class="feat">
+            <li><b>Ролики, которые досматривают</b>Пришёл из короткого видео: 2 млн просмотров на ролик, 400 тыс. за 5 дней с нуля</li>
+            <li><b>Подбор нейросети под задачу</b>Kling, Veo, Seedance, Higgsfield — где-то важна плавность, где-то реализм</li>
+            <li><b>Сценарий, а не картинка</b>Крючок, мысль, финал. Красивое видео без смысла не приносит клиентов</li>
+            <li><b>Субтитры</b>80% смотрят без звука. Читаемо на маленьком экране</li>
+            <li><b>Съёмка с дрона</b>Настоящий зал, студия, локация — то, чего нейросеть не сделает</li>
+            <li><b>Контент-план на месяц</b>Не «что снимем в среду», а расписанные форматы в ротации</li>
+          </ul>
+          <div class="pane-foot">
+            <div class="price">от 350 €<small>пакет на месяц</small></div>
+            <a href="#" data-tg class="btn-ghost">Посмотреть примеры роликов</a>
+          </div>
+          <p class="not-do"><b>Границы честно:</b> точное лицо конкретного человека и текст внутри кадра нейросеть пока не тянет. Надписи ставлю монтажом, лицо — реальной съёмкой.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ТРИ СЕКУНДЫ ============================ -->
+<section class="sec three" id="three">
+  <div class="wrap three-grid">
+    <div class="rv">
+      <div class="eyebrow">[ 03 / почему я ]</div>
+      <div class="count" id="count" aria-hidden="true"><b>3</b><b>2</b><b>1</b></div>
+      <q>У тебя есть три секунды, чтобы клиент не закрыл вкладку. Я знаю, как их использовать — потому что пришёл из контента.</q>
+      <p>
+        Год назад я не написал ни строчки кода. До этого была другая школа — короткие видео: ролик на 2 миллиона просмотров,
+        400 тысяч за пять дней на аккаунте с нуля. Я знаю, за какую секунду человек решает — остаться или пролистать.
+        На сайте работает ровно то же правило.
+      </p>
+    </div>
+    <div class="rv" style="--i:1">
+      <div class="vidframe">
+        <video id="aiVid" muted loop playsinline preload="none" poster="assets/ai-poster.jpg" aria-hidden="true"
+               data-src="assets/ai.mp4"></video>
+        <div class="layer l-fade"></div>
+        <div class="layer l-grain"></div>
+        <span class="vid-tag">ai · video · agents</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ КЕЙСЫ ============================ -->
+<!-- ⚠️ ЦИФРЫ КЕЙСОВ: вставь в блок .num, когда клиенты пришлют. Пока блока нет — карточка выглядит целой -->
+<section class="sec" id="cases">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">[ 04 / кейсы ]</div>
+      <h2>Что уже работает у клиентов</h2>
+      <p class="lead">Четыре проекта в четырёх странах. Задача → что сделал → что изменилось.</p>
+    </div>
+
+    <div class="cases">
+      <article class="case rv" style="--i:0">
+        <h4>Recovery Studio</h4>
+        <div class="geo">Варшава · массаж и восстановление</div>
+        <dl>
+          <dt>Задача</dt><dd>Клиенты писали в директ, запись велась вручную, сайта не было.</dd>
+          <dt>Решение</dt><dd>Лендинг с онлайн-записью, заявки в Telegram, многоязычность под польских клиентов.</dd>
+          <dt>Результат</dt><dd>Клиент выбирает время сам — переписка «когда вам удобно» ушла целиком.</dd>
+        </dl>
+      </article>
+
+      <article class="case rv" style="--i:1">
+        <h4>Velvet Rosé</h4>
+        <div class="geo">бьюти-направление</div>
+        <dl>
+          <dt>Задача</dt><dd>Нужна страница, за которой не стыдно вести платный трафик.</dd>
+          <dt>Решение</dt><dd>Лендинг с анимацией при прокрутке, аналитика и Pixel с первого дня.</dd>
+          <dt>Результат</dt><dd>Есть посадочная страница под рекламу и понятный путь до заявки.</dd>
+        </dl>
+      </article>
+
+      <article class="case rv" style="--i:2">
+        <h4>VOLT Fitness</h4>
+        <div class="geo">спортивное направление</div>
+        <dl>
+          <dt>Задача</dt><dd>Разрозненные заявки, непонятно, откуда приходят клиенты.</dd>
+          <dt>Решение</dt><dd>Сайт + сбор заявок в одну таблицу + счётчики.</dd>
+          <dt>Результат</dt><dd>Заявки в одном месте, видно источник каждой.</dd>
+        </dl>
+      </article>
+
+      <article class="case rv" style="--i:3">
+        <h4>Бот записи для тренера</h4>
+        <div class="geo">персональные тренировки</div>
+        <dl>
+          <dt>Задача</dt><dd>Запись через шесть сообщений в директе, клиенты забывали прийти.</dd>
+          <dt>Решение</dt><dd>Telegram-бот: выбор услуги, свободные слоты, подтверждение, напоминания.</dd>
+          <dt>Результат</dt><dd>Запись занимает 30 секунд и происходит без участия тренера.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ОБО МНЕ ============================ -->
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="rv">
+      <!-- ⚠️ ФОТО: замени этот блок на <img src="assets/bogdan.jpg" alt="Богдан"> — живое фото, не студийное -->
+      <div class="photo-slot">
+        <svg viewBox="0 0 76 76" aria-hidden="true">
+          <g fill="none" stroke="#12E29A" stroke-width="3">
+            <line x1="28" y1="26" x2="28" y2="54"/><line x1="28" y1="26" x2="54" y2="40"/><line x1="28" y1="54" x2="54" y2="40"/>
+          </g>
+          <g fill="#12E29A"><circle cx="28" cy="26" r="5"/><circle cx="28" cy="54" r="5"/><circle cx="54" cy="40" r="7"/></g>
+        </svg>
+        <span class="mono">место под фото 4:5</span>
+      </div>
+    </div>
+
+    <div class="about-txt rv" style="--i:1">
+      <div class="eyebrow">[ 05 / обо мне ]</div>
+      <p>Богдан — делаю сайты, ботов и видео, которые приводят клиентов.</p>
+      <p>
+        Пришёл из короткого видео, поэтому знаю, как удержать внимание. Пришёл в код через практику,
+        поэтому делаю быстро и без лишнего. Разбираюсь в задаче до того, как начну. Отвечаю в тот же день.
+        Довожу до результата.
+      </p>
+      <p>
+        Пишу из Болгарии, работаю с клиентами в Украине, Польше и ЕС. Я один — поэтому ты общаешься не с менеджером,
+        а сразу с тем, кто делает. И поэтому беру ограниченное количество проектов одновременно.
+      </p>
+
+      <div class="trace">
+        <div><b>год назад</b><span>Не написал ни строчки кода</span></div>
+        <div><b>короткое видео</b><span>2 000 000 просмотров на ролик · 400 000 за пять дней на аккаунте с нуля</span></div>
+        <div><b>сейчас</b><span>Сайты, боты и автоматизация для бизнеса в четырёх странах</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ КАК РАБОТАЕМ ============================ -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">[ 06 / как работаем ]</div>
+      <h2>Пять шагов от «есть задача» до «работает»</h2>
+    </div>
+    <div class="steps rv" id="steps">
+      <div class="step"><i>01</i><b>Разбор задачи</b><span>20 минут созвона. Кто твой клиент, что мешает, что считаем результатом</span></div>
+      <div class="step"><i>02</i><b>Смета и срок</b><span>Точная цена и дата. Называю один раз и не двигаю</span></div>
+      <div class="step"><i>03</i><b>Концепция за 2 дня</b><span>Показываю направление до сборки. Не подошло — возвращаю предоплату</span></div>
+      <div class="step"><i>04</i><b>Сборка с показами</b><span>Ты видишь результат по ходу, а не в последний день</span></div>
+      <div class="step"><i>05</i><b>Передача</b><span>Код, доступы, исходники и видео-инструкция. Проект твой целиком</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ГАРАНТИИ ============================ -->
+<section class="sec" id="guarantees">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">[ 07 / гарантии ]</div>
+      <h2>Три обещания, которые я держу</h2>
+    </div>
+    <div class="grd">
+      <div class="promise rv" style="--i:0"><em>01</em>
+        <b>Не понравится концепция — верну предоплату</b>
+        <p>Первый макет показываю за 2 дня. Не подошло направление — возвращаю деньги полностью, без уговоров и «давайте попробуем ещё раз».</p>
+      </div>
+      <div class="promise rv" style="--i:1"><em>02</em>
+        <b>Срок называю один раз</b>
+        <p>Не двигаю дедлайн и не пропадаю. Если что-то идёт не по плану — узнаёшь об этом первым, а не в день сдачи.</p>
+      </div>
+      <div class="promise rv" style="--i:2"><em>03</em>
+        <b>Всё передаю тебе</b>
+        <p>Код, доступы, исходники, инструкции. Ты не привязан ко мне: захочешь работать с другим — ничего не мешает.</p>
+      </div>
+    </div>
+    <p class="warranty rv"><b class="em">Гарантийный срок:</b> 14 дней на простые проекты, 30 на средние, 60 на комплексные. Сломалось не по твоей вине — чиню бесплатно.</p>
+    <details class="rv">
+      <summary>Что гарантия не покрывает</summary>
+      <ul>
+        <li>Новые функции и разделы после сдачи — это отдельная работа</li>
+        <li>Поломки из-за того, что в код или настройки залезли без меня</li>
+        <li>Прекращение работы сторонних сервисов (Telegram, системы записи, платёжные)</li>
+        <li>Отсутствие клиентов и заявок — я отвечаю за инструмент, не за маркетинг и продажи</li>
+        <li>Изменения, которые появились после финального согласования</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ============================ ЦЕНЫ ============================ -->
+<!-- ⚠️ ЦЕНЫ: правятся в одном месте — атрибуты data-eur / data-usd у каждого .price-value.
+     Переключатель валют сам подставляет нужное число. Сверь суммы перед публикацией. -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">[ 08 / цены ]</div>
+      <h2>Цены, которые не приходится выпрашивать</h2>
+      <p class="lead">Два направления: разовые проекты и ежемесячное видео. Цена «от» — точную называю после разбора задачи и больше не двигаю. Предоплата 50%.</p>
+    </div>
+
+    <!-- переключатель валюты -->
+    <div class="cur-switch rv" style="--i:1">
+      <span class="cur-label on" data-cur-label="eur">Евро</span>
+      <button type="button" class="cur-toggle" id="curToggle" role="switch" aria-checked="false">
+        <span class="sr-only">Переключить валюту: евро или доллар</span>
+        <span class="cur-knob" aria-hidden="true"></span>
+      </button>
+      <span class="cur-label" data-cur-label="usd">Доллар</span>
+    </div>
+
+    <div class="plans-head rv" style="--i:2">
+      <b class="mono">группа 1 · сайты, боты, системы</b>
+      <span>Разовая работа под ключ. Отдаю код, доступы и инструкцию.</span>
+    </div>
+
+    <div class="plans">
+      <!-- ——— START ——— -->
+      <div class="plan-wrap rv" style="--i:2">
+        <article class="plan">
+          <h3>START</h3>
+          <p class="plan-tag">Одна задача, чтобы перестать терять заявки уже на этой неделе</p>
+          <div class="plan-price">
+            <span class="mono">от</span>
+            <b class="price-value" data-eur="400" data-usd="440">400</b>
+            <span class="cur-sign">€</span>
+          </div>
+          <p class="plan-term mono">срок 3–7 дней · гарантия 14 дней</p>
+          <ul class="plan-feat">
+            <li class="yes">Лендинг до шести экранов <b>или</b> Telegram-бот с записью</li>
+            <li class="yes">Мобильная версия, проверенная на живых телефонах</li>
+            <li class="yes">Заявки приходят в Telegram</li>
+            <li class="yes">Analytics и Pixel — можно сразу лить рекламу</li>
+            <li class="yes">Две правки после сдачи</li>
+            <li class="no">Мультиязычность</li>
+            <li class="no">Автоматизация и видео</li>
+          </ul>
+          <a href="#" data-tg class="plan-btn">Обсудить START</a>
+        </article>
+      </div>
+
+      <!-- ——— BUSINESS (главный) ——— -->
+      <div class="plan-wrap plan-wrap--hero rv" style="--i:3">
+        <article class="plan plan--hero">
+          <span class="plan-badge">чаще всего берут</span>
+          <h3>BUSINESS</h3>
+          <p class="plan-tag">Сайт приводит, бот записывает. Связка, которая закрывает вечерний директ</p>
+          <div class="plan-price">
+            <span class="mono">от</span>
+            <b class="price-value" data-eur="900" data-usd="980">900</b>
+            <span class="cur-sign">€</span>
+          </div>
+          <p class="plan-term mono">срок 10–14 дней · гарантия 30 дней</p>
+          <ul class="plan-feat">
+            <li class="yes">Лендинг <b>и</b> Telegram-бот, связанные между собой</li>
+            <li class="yes">Запись на услугу, подтверждение и напоминания</li>
+            <li class="yes">До четырёх языков с переключателем</li>
+            <li class="yes">Заявки в Telegram и в Google-таблицу</li>
+            <li class="yes">Админка: тексты и рассылки меняешь сам</li>
+            <li class="yes">Правки без счёта в рамках согласованного</li>
+            <li class="yes">Видео-инструкция и созвон на передаче</li>
+          </ul>
+          <a href="#" data-tg class="plan-btn plan-btn--hero">Обсудить BUSINESS</a>
+        </article>
+      </div>
+
+      <!-- ——— СИСТЕМА ——— -->
+      <div class="plan-wrap rv" style="--i:4">
+        <article class="plan">
+          <h3>СИСТЕМА</h3>
+          <p class="plan-tag">Всё вместе плюс ведение: инструменты работают, а я остаюсь рядом</p>
+          <div class="plan-price">
+            <span class="mono">от</span>
+            <b class="price-value" data-eur="1800" data-usd="1960">1800</b>
+            <span class="cur-sign">€</span>
+          </div>
+          <p class="plan-term mono">срок от 3 недель · гарантия 60 дней</p>
+          <ul class="plan-feat">
+            <li class="yes">Всё, что входит в BUSINESS</li>
+            <li class="yes">ИИ-агент отвечает на вопросы по твоему прайсу</li>
+            <li class="yes">Автоматизация: заявки, напоминания, возвраты клиентов</li>
+            <li class="yes">Восемь AI-роликов в месяц со сценариями</li>
+            <li class="yes">Съёмка объекта с дрона</li>
+            <li class="yes">Поддержка три месяца</li>
+            <li class="yes">Отчёт раз в неделю: сколько заявок и откуда</li>
+          </ul>
+          <a href="#" data-tg class="plan-btn">Обсудить СИСТЕМУ</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- ============ ГРУППА 2 · AI-ВИДЕО ============ -->
+    <!-- ⚠️ ЦЕНЫ видео взяты по нижней границе рынка ЕС из compass_artifact:
+         пакет 8–20 роликов/мес — низ $500–800; один ролик — медиана $150–500.
+         Правятся в data-eur / data-usd, там же цена за ролик в .unit-value -->
+    <div class="plans-head rv">
+      <b class="mono">группа 2 · ai-видео на месяц</b>
+      <span>Контент, который идёт сам: от тебя нужно только «ок» на сценарии.</span>
+    </div>
+
+    <div class="plans">
+      <!-- ——— ПРОБНЫЙ ——— -->
+      <div class="plan-wrap rv">
+        <article class="plan">
+          <h3>ПРОБНЫЙ · 3 ролика</h3>
+          <p class="plan-tag">Посмотреть, как это выглядит на твоём продукте, не подписываясь на месяц</p>
+          <div class="plan-price">
+            <b class="price-value" data-eur="180" data-usd="195">180</b>
+            <span class="cur-sign">€</span>
+          </div>
+          <p class="plan-unit mono">≈ <b class="unit-value" data-eur="60" data-usd="65">60</b> <span class="cur-sign">€</span> за ролик · срок 5 дней</p>
+          <ul class="plan-feat">
+            <li class="yes">Разбор перед стартом: кто твой клиент, что продаём, о чём говорим</li>
+            <li class="yes">Три вертикальных ролика 15–30 сек под Reels, TikTok и Shorts</li>
+            <li class="yes">Сценарий на каждый: крючок в первые три секунды, мысль, призыв</li>
+            <li class="yes">Согласуем текстом до производства — не переделываем готовое</li>
+            <li class="yes">Подбор нейросети под задачу: Kling, Veo, Seedance, Higgsfield</li>
+            <li class="yes">Субтитры — 80% смотрят без звука</li>
+            <li class="yes">Одна правка на ролик</li>
+            <li class="no">Контент-план на месяц</li>
+            <li class="no">Дрон и языковые версии</li>
+          </ul>
+          <a href="#" data-tg class="plan-btn">Взять пробный</a>
+        </article>
+      </div>
+
+      <!-- ——— РАБОЧИЙ (главный) ——— -->
+      <div class="plan-wrap plan-wrap--hero rv">
+        <article class="plan plan--hero">
+          <span class="plan-badge">оптимальный объём</span>
+          <h3>РАБОЧИЙ · 8 роликов</h3>
+          <p class="plan-tag">Два выхода в неделю — минимум, при котором алгоритмы вообще замечают аккаунт</p>
+          <div class="plan-price">
+            <b class="price-value" data-eur="400" data-usd="440">400</b>
+            <span class="cur-sign">€</span>
+          </div>
+          <p class="plan-unit mono">≈ <b class="unit-value" data-eur="50" data-usd="55">50</b> <span class="cur-sign">€</span> за ролик · выгоднее на 17%</p>
+          <ul class="plan-feat">
+            <li class="yes">Всё, что входит в пробный</li>
+            <li class="yes">Контент-план на месяц: темы и форматы в ротации, а не «что снимем в среду»</li>
+            <li class="yes">Восемь роликов, присылаю партиями по ходу месяца</li>
+            <li class="yes">Две правки на ролик</li>
+            <li class="yes">Ролик-обложка для шапки сайта или профиля</li>
+            <li class="yes">Первые готовые ролики — уже на первой неделе</li>
+            <li class="yes">Отчёт в конце месяца: что досмотрели, что пролистали, что меняем</li>
+            <li class="yes">Подсказываю, когда и в каком порядке публиковать</li>
+          </ul>
+          <a href="#" data-tg class="plan-btn plan-btn--hero">Взять РАБОЧИЙ</a>
+        </article>
+      </div>
+
+      <!-- ——— ПОТОК ——— -->
+      <div class="plan-wrap rv">
+        <article class="plan">
+          <h3>ПОТОК · 15 роликов</h3>
+          <p class="plan-tag">Каждый будний день по ролику плюс реальная съёмка объекта — так растут быстрее всего</p>
+          <div class="plan-price">
+            <b class="price-value" data-eur="660" data-usd="720">660</b>
+            <span class="cur-sign">€</span>
+          </div>
+          <p class="plan-unit mono">≈ <b class="unit-value" data-eur="44" data-usd="48">44</b> <span class="cur-sign">€</span> за ролик · выгоднее на 27%</p>
+          <ul class="plan-feat">
+            <li class="yes">Всё, что входит в рабочий</li>
+            <li class="yes">Пятнадцать роликов — хватает на постинг каждый будний день</li>
+            <li class="yes">Съёмка твоего зала, студии или локации с дрона — один выезд</li>
+            <li class="yes">Языковые версии: один ролик → две-три озвучки под разные рынки</li>
+            <li class="yes">Аватар-видео и дубляж роликов, которые у тебя уже есть</li>
+            <li class="yes">Правки без счёта в рамках согласованного сценария</li>
+            <li class="yes">Приоритет в очереди: срочный ролик под инфоповод — в тот же день</li>
+            <li class="yes">Созвон раз в две недели по результатам</li>
+          </ul>
+          <a href="#" data-tg class="plan-btn">Взять ПОТОК</a>
+        </article>
+      </div>
+    </div>
+
+    <p class="plans-note rv">
+      <b>Честно о границах:</b> нейросеть пока плохо делает точное лицо конкретного человека и текст внутри кадра.
+      Надписи ставлю монтажом поверх, твоё лицо — реальной съёмкой. Лучший результат даёт микс: AI-ролики плюс иногда твоё живое видео.
+    </p>
+
+    <p class="plans-foot rv">
+      Не подходит ни один пакет? <a href="#" data-tg>Опиши задачу</a> — соберу под тебя и пришлю смету за 24 часа.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ ОТЗЫВЫ ============================ -->
+<!-- ⚠️ Пока CONFIG.REVIEWS пуст, здесь крутятся ЗАГЛУШКИ и висит пометка «демо».
+     Заполнил CONFIG.REVIEWS — пометка исчезает сама, механика та же -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">[ 09 / отзывы ]</div>
+      <h2>Что говорят те, кто уже работал</h2>
+      <p class="lead">Задача, что сделал, что изменилось после — словами клиента.</p>
+      <p class="demo-note mono" id="revDemoNote" hidden>демо-данные · заменить перед публикацией</p>
+    </div>
+  </div>
+
+  <div class="rev3d rv">
+    <div class="rev3d-stage" id="rev3d">
+      <div class="rev-col" data-dir="down" style="--dur:44s"><div class="rev-track"></div></div>
+      <div class="rev-col" data-dir="up"   style="--dur:56s"><div class="rev-track"></div></div>
+      <div class="rev-col" data-dir="down" style="--dur:50s"><div class="rev-track"></div></div>
+      <div class="rev-col" data-dir="up"   style="--dur:62s"><div class="rev-track"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">[ 10 / вопросы ]</div>
+      <h2>Вопросы, которые задают чаще всего</h2>
+    </div>
+    <div class="faq rv">
+      <div class="q"><button type="button"><i></i>Сколько занимает работа?</button><div class="a"><p>Сайт — от 3 до 14 дней в зависимости от сложности. Бот — от 3 дней до 3 недель. Автоматизация — от 4 дней. Пакет видео — месяц, но первые ролики присылаю уже на первой неделе. Точный срок называю после того, как пойму задачу — и не двигаю его потом.</p></div></div>
+      <div class="q"><button type="button"><i></i>Как происходит оплата?</button><div class="a"><p>50% предоплата, остаток — перед передачей доступов и исходников. Принимаю карту, Wise, Revolut, крипту, USDT. Валюта — евро, доллар или гривна, как удобнее.</p></div></div>
+      <div class="q"><button type="button"><i></i>Кому принадлежит результат?</button><div class="a"><p>Тебе, целиком. После сдачи отдаю весь код, доступы и файлы. Захочешь передать другому разработчику или дорабатывать самостоятельно — ничего не мешает. Я не держу проекты в заложниках.</p></div></div>
+      <div class="q"><button type="button"><i></i>Что если мне не понравится?</button><div class="a"><p>Работаю с промежуточными показами — ты видишь результат по ходу, а не в конце. Концепцию показываю в первые 2 дня: если направление не подходит, возвращаю предоплату полностью, без объяснений и уговоров.</p></div></div>
+      <div class="q"><button type="button"><i></i>Сколько правок входит?</button><div class="a"><p>От 2 до неограниченного количества в зависимости от пакета. Правка — это изменение того, что уже согласовали. Новая функция или дополнительный раздел — отдельная задача, скажу об этом сразу и назову цену.</p></div></div>
+      <div class="q"><button type="button"><i></i>Работаешь с моей нишей?</button><div class="a"><p>Делал проекты для массажной студии, фитнеса, спортивного бренда, тренера, бьюти-сферы. Но ниша важна меньше, чем задача — напиши, разберёмся за 20 минут.</p></div></div>
+      <div class="q"><button type="button"><i></i>Что если сайт или бот сломается?</button><div class="a"><p>Гарантийный срок — от 14 до 60 дней в зависимости от услуги. Если что-то перестало работать не по твоей вине, чиню бесплатно. Дальше можно взять поддержку от 30 € в месяц или обращаться разово.</p></div></div>
+      <div class="q"><button type="button"><i></i>Нужно ли докупать что-то отдельно?</button><div class="a"><p>Домен — около 12 € в год, оформляется на тебя. Хостинг сайта бесплатный. Для бота нужен небольшой сервер. Если понадобятся платные сервисы — предупреждаю заранее, до начала работы.</p></div></div>
+      <div class="q"><button type="button"><i></i>Я не разбираюсь в технике. Справлюсь?</button><div class="a"><p>Да. Отдаю не только результат, но и инструкцию с видео-разбором: как менять тексты, смотреть заявки, запускать рассылку. Если что-то непонятно — созвон на 30 минут входит в проект.</p></div></div>
+      <div class="q"><button type="button"><i></i>Ты один или команда?</button><div class="a"><p>Один. Поэтому ты общаешься не с менеджером, а сразу с тем, кто делает. И поэтому беру ограниченное количество проектов одновременно — чтобы каждый доводить до конца.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ФИНАЛЬНЫЙ CTA ============================ -->
+<section class="final" id="contact">
+
+  <div class="wrap final-in">
+    <div class="eyebrow rv" style="justify-content:center">[ 11 / дальше ]</div>
+    <h2 class="rv">Напиши задачу — пришлю план и точную цену</h2>
+    <p class="lead rv">Двадцать минут разговора. Уйдёшь с планом действий, даже если решишь делать сам или с другим исполнителем.</p>
+    <div class="hero-cta rv">
+      <div>
+        <a href="#" data-tg class="btn">Написать в Telegram
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+        <p class="risk">Отвечаю в тот же день. Обсудим без давления и продаж.</p>
+      </div>
+      <a href="#" data-ig class="btn-ghost">или напиши в Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================ ПОДВАЛ ============================ -->
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="ft-col">
+        <a href="#top" class="logo" style="margin-bottom:14px">
+          <svg viewBox="0 0 76 76" aria-hidden="true">
+            <line class="ln" x1="28" y1="26" x2="28" y2="54"/><line class="ln" x1="28" y1="26" x2="54" y2="40"/>
+            <line class="ln" x1="28" y1="54" x2="54" y2="40"/>
+            <circle class="nd" cx="28" cy="26" r="5"/><circle class="nd" cx="28" cy="54" r="5"/><circle class="nd" cx="54" cy="40" r="7"/>
+          </svg>
+          bontik911
+        </a>
+        <p>Сайты · Telegram-боты · AI-видео<br>Банско, Болгария</p>
+      </div>
+      <div class="ft-col">
+        <b>Услуги</b>
+        <a href="#services">Сайты и лендинги</a>
+        <a href="#services">Telegram-боты</a>
+        <a href="#services">ИИ-агенты и автоматизация</a>
+        <a href="#services">AI-видео и дрон</a>
+      </div>
+      <div class="ft-col">
+        <b>Связь</b>
+        <a href="#" data-tg>Telegram</a>
+        <a href="#" data-ig>Instagram</a>
+        <a href="#" data-mail>Почта</a>
+      </div>
+      <div class="ft-col">
+        <b>Документы</b>
+        <a href="#" data-doc>Политика конфиденциальности</a>
+        <a href="#" data-doc>Условия работы</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© <span id="yr">2026</span> bontik911</span>
+      <span>сделано вручную · без конструкторов</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="#" data-tg class="p">Написать в Telegram</a>
+  <a href="#" data-ig class="s">Instagram</a>
+</div>
+
+<script>
+/* ==========================================================================
+   НАСТРОЙКИ — единственное место, где нужно что-то менять руками
+   ========================================================================== */
+const CONFIG = {
+  TG:   "https://t.me/bontik911",          // ⚠️ проверь username
+  IG:   "https://instagram.com/bontik911", // ⚠️ проверь username
+  MAIL: "mailto:hello@bontik911.com",      // ⚠️ поставь реальную почту
+  DOC:  "#",                               // ссылка на политику, когда будет страница
+
+  /* Отзывы. Пока массив пуст — в блоке крутятся заглушки и висит пометка «демо».
+     Добавь свои — заглушки и пометка исчезнут сами.
+     photo: путь к файлу (assets/rev-1.jpg) или "" — тогда встанет знак-логотип */
+  REVIEWS: [
+    // { text:"Задача была…", name:"Дмитрий", role:"Recovery Studio, Варшава", photo:"" },
+  ]
+};
+
+/* ---------- ссылки ---------- */
+document.querySelectorAll("[data-tg]").forEach(a => { a.href = CONFIG.TG; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("[data-ig]").forEach(a => { a.href = CONFIG.IG; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("[data-mail]").forEach(a => a.href = CONFIG.MAIL);
+document.querySelectorAll("[data-doc]").forEach(a => a.href = CONFIG.DOC);
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ==========================================================================
+   ПОЛНОЭКРАННОЕ МЕНЮ
+   Открытие/закрытие — классом, вся анимация в CSS (панели, пункты, фигуры).
+   ========================================================================== */
+(function(){
+  const overlay = document.getElementById("navOverlay");
+  const btn = document.getElementById("menuBtn");
+  if (!overlay || !btn) return;
+
+  let open = false, scrollLock = 0;
+
+  function setMenu(state, landAt){
+    if (state === open) return;
+    open = state;
+    overlay.dataset.nav = open ? "open" : "closed";
+    btn.setAttribute("aria-expanded", open);
+    document.body.classList.toggle("nav-open", open);
+
+    /* блокируем прокрутку под меню, не теряя позицию */
+    if (open){
+      scrollLock = scrollY;
+      document.body.style.position = "fixed";
+      document.body.style.top = -scrollLock + "px";
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+    } else {
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      /* landAt приходит с пункта меню — тогда возвращаемся сразу в нужную секцию.
+         На время прыжка гасим CSS-плавность, иначе страница «уезжает» анимацией. */
+      const root = document.documentElement, prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      scrollTo(0, landAt === undefined ? scrollLock : landAt);
+      requestAnimationFrame(() => { root.style.scrollBehavior = prev; });
+    }
+  }
+
+  btn.addEventListener("click", () => setMenu(!open));
+  overlay.querySelectorAll("[data-nav-close]").forEach(el => el.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+  /* клик по пункту: считаем позицию секции, пока страница ещё зафиксирована,
+     и закрываем меню сразу в нужной точке — без таймеров и промахов */
+  overlay.querySelectorAll('.nav-link, .nav-foot-cta').forEach(a => {
+    a.addEventListener("click", e => {
+      const id = a.getAttribute("href");
+      if (!id || id.charAt(0) !== "#") return;
+      const t = document.querySelector(id);
+      if (!t) return;
+      e.preventDefault();
+      setMenu(false, Math.max(0, t.getBoundingClientRect().top + scrollLock - 8));
+      history.replaceState(null, "", id);
+    });
+  });
+
+  /* наведение на пункт — своя фигура на фоне */
+  const shapes = overlay.querySelectorAll(".bg-shape");
+  overlay.querySelectorAll(".nav-item[data-shape]").forEach(item => {
+    const shape = overlay.querySelector(".bg-shape-" + item.dataset.shape);
+    if (!shape) return;
+    const show = () => { shapes.forEach(s => s.classList.remove("active")); shape.classList.add("active"); };
+    const hide = () => shape.classList.remove("active");
+    item.addEventListener("mouseenter", show);
+    item.addEventListener("mouseleave", hide);
+    item.addEventListener("focusin", show);
+    item.addEventListener("focusout", hide);
+  });
+})();
+
+/* ---------- переключатель валюты в ценах ---------- */
+(function(){
+  const toggle = document.getElementById("curToggle");
+  if (!toggle) return;
+  const values = document.querySelectorAll("[data-eur]");   /* и цена пакета, и цена за ролик */
+  const signs  = document.querySelectorAll(".cur-sign");
+  const labels = document.querySelectorAll("[data-cur-label]");
+  let usd = false;
+
+  const fmt = n => Number(n).toLocaleString("ru-RU").replace(/ /g, " ");
+
+  toggle.addEventListener("click", () => {
+    usd = !usd;
+    toggle.setAttribute("aria-checked", usd);
+    labels.forEach(l => l.classList.toggle("on", (l.dataset.curLabel === "usd") === usd));
+
+    /* цифры гаснут, меняются и возвращаются — как в исходной механике */
+    values.forEach(v => v.classList.add("swap"));
+    setTimeout(() => {
+      values.forEach(v => { v.textContent = fmt(usd ? v.dataset.usd : v.dataset.eur); });
+      signs.forEach(s => { s.textContent = usd ? "$" : "€"; });
+      values.forEach(v => v.classList.remove("swap"));
+    }, RM ? 0 : 250);
+  });
+
+  /* стартовые значения — из data-атрибутов, чтобы цена правилась в одном месте */
+  values.forEach(v => { v.textContent = fmt(v.dataset.eur); });
+})();
+
+/* ---------- прогресс чтения + рельс ---------- */
+const bar = document.getElementById("progress"), hdr = document.getElementById("hdr"), pct = document.getElementById("railpct");
+let ticking = false;
+function onScroll(){
+  const h = document.documentElement.scrollHeight - innerHeight;
+  const p = h > 0 ? scrollY / h : 0;
+  bar.style.width = (p * 100).toFixed(2) + "%";
+  if (pct) pct.textContent = String(Math.round(p * 100)).padStart(2, "0") + " %";
+  hdr.classList.toggle("solid", scrollY > 60);
+  ticking = false;
+}
+addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+onScroll();
+
+/* ---------- печатающаяся строка в первом экране ---------- */
+const typedEl = document.getElementById("typed");
+const LINES = [
+  "23:47 · клиент написал в директ",
+  "09:12 · ты ответил. поздно",
+  "0,4 секунды · столько думает бот"
+];
+if (typedEl){
+  if (RM){ typedEl.textContent = LINES[2]; }
+  else {
+    let li = 0, ci = 0, del = false;
+    (function tick(){
+      const line = LINES[li];
+      typedEl.textContent = line.slice(0, ci);
+      if (!del && ci < line.length){ ci++; setTimeout(tick, 42); }
+      else if (!del){ del = true; setTimeout(tick, 2100); }
+      else if (ci > 0){ ci -= 2; setTimeout(tick, 18); }
+      else { del = false; li = (li + 1) % LINES.length; setTimeout(tick, 260); }
+    })();
+  }
+}
+
+/* ---------- появление блоков ---------- */
+const io = new IntersectionObserver((es) => {
+  es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+}, {rootMargin:"0px 0px -8% 0px", threshold:.12});
+document.querySelectorAll(".rv:not(.in)").forEach(el => io.observe(el));
+/* страховка: всё, что попало во вьюпорт, показываем в любом случае */
+addEventListener("scroll", function safety(){
+  document.querySelectorAll(".rv:not(.in)").forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight * .92) el.classList.add("in");
+  });
+}, {passive:true});
+
+/* ---------- счётчики ---------- */
+document.querySelectorAll("[data-count]").forEach(el => {
+  const target = +el.dataset.count, space = el.dataset.fmt === "space";
+  const fmt = n => space ? n.toLocaleString("ru-RU").replace(/ /g, " ") : String(n);
+  if (RM){ el.textContent = fmt(target); return; }
+  const run = () => {
+    const dur = 1600, t0 = performance.now();
+    (function step(t){
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  };
+  new IntersectionObserver((es, ob) => {
+    if (es[0].isIntersecting){ run(); ob.disconnect(); }
+  }, {threshold:.6}).observe(el);
+});
+
+/* ---------- переключатель услуг ---------- */
+const tabs = [...document.querySelectorAll(".svc-tab")];
+const panes = [...document.querySelectorAll(".pane")];
+function select(i){
+  tabs.forEach((t, n) => { t.classList.toggle("on", n === i); t.setAttribute("aria-selected", n === i); });
+  panes.forEach((p, n) => { p.classList.toggle("on", n === i); p.hidden = n !== i; });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => select(i));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight"){ e.preventDefault(); const n = (i + 1) % tabs.length; tabs[n].focus(); select(n); }
+    if (e.key === "ArrowUp"   || e.key === "ArrowLeft"){  e.preventDefault(); const n = (i - 1 + tabs.length) % tabs.length; tabs[n].focus(); select(n); }
+  });
+});
+select(0);
+
+/* ---------- отсчёт «три секунды» ---------- */
+const cnt = document.getElementById("count");
+if (cnt){
+  const digits = [...cnt.querySelectorAll("b")];
+  const play = () => digits.forEach((d, i) => setTimeout(() => {
+    d.classList.add("hit");
+    setTimeout(() => d.classList.remove("hit"), 900);
+  }, i * 700));
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !RM){ play(); setInterval(play, 4200); } },
+    {threshold:.5}).observe(cnt);
+}
+
+/* ---------- линия процесса ---------- */
+const steps = document.getElementById("steps");
+if (steps){
+  new IntersectionObserver((es, ob) => {
+    if (es[0].isIntersecting){ steps.style.setProperty("--fill", "100%"); ob.disconnect(); }
+  }, {threshold:.35}).observe(steps);
+}
+
+/* ---------- FAQ ---------- */
+document.querySelectorAll(".q").forEach(q => {
+  const btn = q.querySelector("button"), a = q.querySelector(".a");
+  btn.setAttribute("aria-expanded", "false");
+  btn.addEventListener("click", () => {
+    const open = q.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+    a.style.maxHeight = open ? a.scrollHeight + "px" : 0;
+  });
+});
+
+/* ---------- ленивое видео в блоке «три секунды» ---------- */
+const aiVid = document.getElementById("aiVid");
+if (aiVid){
+  new IntersectionObserver((es, ob) => {
+    if (es[0].isIntersecting){
+      if (!aiVid.src){ aiVid.src = aiVid.dataset.src; }
+      if (!RM) aiVid.play().catch(() => {});
+      ob.disconnect();
+    }
+  }, {rootMargin:"300px"}).observe(aiVid);
+}
+
+/* ---------- курсорный свет ---------- */
+if (matchMedia("(pointer:fine)").matches && !RM){
+  document.body.classList.add("has-pointer");
+  addEventListener("pointermove", e => {
+    document.body.style.setProperty("--mx", e.clientX + "px");
+    document.body.style.setProperty("--my", e.clientY + "px");
+  }, {passive:true});
+}
+
+/* ==========================================================================
+   ОТЗЫВЫ — четыре колонки, едут в разные стороны, весь блок наклонён в 3D.
+   Каждая колонка показывает все отзывы, но со своего места, поэтому на узких
+   экранах лишние колонки можно просто спрятать — ничего не потеряется.
+   ========================================================================== */
+(function(){
+  const stage = document.getElementById("rev3d");
+  if (!stage) return;
+
+  /* заглушки: видны, пока CONFIG.REVIEWS пуст */
+  const DEMO = [
+    {text:"Здесь будет отзыв клиента: какая была задача, что я сделал и что изменилось после. Четырёх строк достаточно.", name:"Имя клиента", role:"ниша · город", photo:""},
+    {text:"Второй отзыв. Лучше всего работает конкретика: «раньше отвечала в директе по вечерам, теперь записывает бот».", name:"Имя клиента", role:"ниша · город", photo:""},
+    {text:"Третий отзыв. Если есть цифра — ставим её сюда: сколько заявок, сколько времени экономит.", name:"Имя клиента", role:"ниша · город", photo:""},
+    {text:"Четвёртый отзыв. Можно про то, как шла работа: сроки, показы по ходу, правки.", name:"Имя клиента", role:"ниша · город", photo:""},
+    {text:"Пятый отзыв. Короткий тоже нормально — две строки живого текста лучше десяти общих.", name:"Имя клиента", role:"ниша · город", photo:""},
+    {text:"Шестой отзыв. Хорошо, если клиент сам скажет, что было страшно заказывать и почему в итоге получилось.", name:"Имя клиента", role:"ниша · город", photo:""},
+    {text:"Седьмой отзыв. Сюда же можно поставить скриншот переписки — но текст всегда читается быстрее.", name:"Имя клиента", role:"ниша · город", photo:""},
+    {text:"Восьмой отзыв. Имя, фото и название бизнеса обязательны: анонимные «всё супер» не работают.", name:"Имя клиента", role:"ниша · город", photo:""}
+  ];
+
+  const demo = !CONFIG.REVIEWS.length;
+  const list = demo ? DEMO : CONFIG.REVIEWS;
+  const note = document.getElementById("revDemoNote");
+  if (note) note.hidden = !demo;
+
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const MARK = `<span class="mark"><svg viewBox="0 0 76 76" aria-hidden="true">
+      <g fill="none" stroke="#12E29A" stroke-width="5"><line x1="28" y1="26" x2="28" y2="54"/><line x1="28" y1="26" x2="54" y2="40"/><line x1="28" y1="54" x2="54" y2="40"/></g>
+      <g fill="#12E29A"><circle cx="28" cy="26" r="6"/><circle cx="28" cy="54" r="6"/><circle cx="54" cy="40" r="8"/></g></svg></span>`;
+
+  const card = r => `<article class="rev">
+      <q>${esc(r.text)}</q>
+      <div class="who">
+        ${r.photo ? `<img src="${esc(r.photo)}" alt="${esc(r.name)}" loading="lazy">` : MARK}
+        <span><b>${esc(r.name)}</b><i>${esc(r.role)}</i></span>
+      </div>
+    </article>`;
+
+  const cols = stage.querySelectorAll(".rev-col");
+  cols.forEach((col, i) => {
+    /* своя точка старта у каждой колонки — колонки не выглядят одинаково */
+    const shift = (i * 2) % list.length;
+    const order = list.slice(shift).concat(list.slice(0, shift));
+    /* повторяем, пока карточек не хватит на высоту экрана */
+    const times = Math.max(1, Math.ceil(5 / order.length));
+    let half = "";
+    for (let n = 0; n < times; n++) half += order.map(card).join("");
+    /* трек = две одинаковые половины: сдвиг на 50% даёт бесшовный цикл */
+    col.querySelector(".rev-track").innerHTML = half + half;
+  });
+})();
+
+/* ==========================================================================
+   ПЕРВЫЙ ЭКРАН: видео проматывается скроллом
+   Секция высокая, кадр липкий. Прокрутка = позиция в ролике + параллакс текста.
+   На десктопе — покадровая промотка, на телефоне — обычный луп с параллаксом.
+   ========================================================================== */
+const hero = document.getElementById("hero");
+const sticky = document.querySelector(".hero-sticky");
+const heroVid = document.getElementById("heroVid");
+const bg = document.getElementById("bg");
+
+if (hero && sticky && heroVid && bg){
+  const blurVid = document.getElementById("heroVidBlur");
+  const lite = innerWidth < 861 || !matchMedia("(pointer:fine)").matches;
+  const SCRUB = !lite && !RM;
+  heroVid.src = lite ? heroVid.dataset.lite : heroVid.dataset.full;
+
+  /* ролик вертикальный: на широком экране вписываем его по высоте,
+     а поля по бокам закрываем той же картинкой, размытой до фона */
+  function fitMode(){
+    const wide = innerWidth / innerHeight > .85;
+    bg.classList.toggle("bg--wide", wide);
+    if (wide && blurVid && !blurVid.src){
+      blurVid.src = heroVid.dataset.lite;        /* лёгкая копия — её всё равно размывает */
+      if (!RM) blurVid.play().catch(() => {});
+    }
+  }
+  fitMode();
+  addEventListener("resize", fitMode, {passive:true});
+
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const smooth = (v, a, b) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+  let dur = 0, target = 0, cur = 0, raf = 0, visible = true, scrub = false;
+
+  /* промотка возможна, только если сервер отдаёт видео кусками (Range).
+     Если нет — тихо возвращаемся к обычному лупу, экран никогда не замирает. */
+  function decideMode(){
+    dur = heroVid.duration || 0;
+    const seekOk = heroVid.seekable.length > 0 && heroVid.seekable.end(0) > dur - .5;
+    scrub = SCRUB && dur > 0 && seekOk;
+    if (scrub){
+      heroVid.loop = false;
+      heroVid.pause();
+    } else if (!RM){
+      heroVid.loop = true;
+      heroVid.play().catch(() => {});
+    }
+    if (blurVid && blurVid.src){
+      blurVid.loop = !scrub;
+      if (!RM && !scrub) blurVid.play().catch(() => {}); else blurVid.pause();
+    }
+    heroFrame();
+    wake();
+  }
+  heroVid.addEventListener("loadeddata", decideMode, {once:true});
+  heroVid.addEventListener("canplaythrough", () => { if (SCRUB && !scrub) decideMode(); });
+
+  if (!RM && !SCRUB) heroVid.play().catch(() => {});
+
+  /* сколько раз ролик проходит по всей странице: туда — обратно — туда */
+  const PASSES = 3;
+  const tri = x => { const m = x % 2; return m < 1 ? m : 2 - m; };
+
+  function heroFrame(){
+    /* текст первого экрана: уходит вверх и растворяется */
+    const span = hero.offsetHeight - innerHeight;
+    const hp = span > 0 ? clamp((scrollY - hero.offsetTop) / span, 0, 1) : 0;
+    sticky.style.setProperty("--shift", (-hp * 110).toFixed(1) + "px");
+    sticky.style.setProperty("--fade",  (1 - smooth(hp, .38, .92)).toFixed(3));
+    sticky.style.setProperty("--cue",   (1 - smooth(hp, 0, .18)).toFixed(3));
+    sticky.style.setProperty("--dark",  (smooth(hp, .62, 1) * .22).toFixed(3));
+
+    /* фон: кадр привязан ко всей длине страницы, поэтому видео живёт до подвала */
+    const total = document.documentElement.scrollHeight - innerHeight;
+    const p = total > 0 ? clamp(scrollY / total, 0, 1) : 0;
+    bg.style.setProperty("--zoom", (1 + p * .12).toFixed(4));
+    if (dur) target = tri(p * PASSES) * (dur - .06);
+  }
+
+  /* кадр догоняет скролл плавно; как догнал — цикл останавливается, ничего не жжём */
+  function loop(){
+    raf = 0;
+    if (!scrub || !visible) return;
+    if (heroVid.seeking || heroVid.readyState < 2){ raf = requestAnimationFrame(loop); return; }
+    const d = target - cur;
+    cur = Math.abs(d) > 1.1 ? target : cur + d * .22;   /* большой рывок — без сглаживания */
+    if (Math.abs(target - cur) < .003) cur = target;
+    if (Math.abs(heroVid.currentTime - cur) > .015){
+      heroVid.currentTime = cur;
+      if (blurVid && blurVid.readyState >= 2 && !blurVid.seeking) blurVid.currentTime = cur;
+    }
+    if (cur !== target) raf = requestAnimationFrame(loop);
+  }
+  function wake(){ if (!raf && scrub && visible) raf = requestAnimationFrame(loop); }
+
+  let pending = false;
+  addEventListener("scroll", () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { heroFrame(); pending = false; wake(); });
+  }, {passive:true});
+  addEventListener("resize", () => { heroFrame(); wake(); }, {passive:true});
+  heroFrame();
+
+  /* фон работает на всей странице; замираем только когда вкладка ушла из виду */
+  document.addEventListener("visibilitychange", () => {
+    visible = document.visibilityState === "visible";
+    if (visible){
+      wake();
+      if (!scrub && !RM){ heroVid.play().catch(() => {}); if (blurVid && blurVid.src) blurVid.play().catch(() => {}); }
+    } else if (!scrub){
+      heroVid.pause();
+      if (blurVid) blurVid.pause();
+    }
+  });
+
+  if (RM){ heroVid.pause(); if (blurVid) blurVid.pause(); }
+}
+</script>
+</body>
+</html>

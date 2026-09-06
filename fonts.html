@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}iframe{width:1280px;height:860px;border:0;display:block}</style>
+<iframe id="f"></iframe>
+<script>
+const p=new URLSearchParams(location.search);
+f.src=(p.get('v')||'font-1')+'.html';
+const y=+(p.get('y')||0);
+f.addEventListener('load',()=>{const w=f.contentWindow,d=w.document;
+ d.documentElement.style.scrollBehavior='auto';
+ [300,900,1600,2400].forEach(t=>setTimeout(()=>w.scrollTo(0,y),t));});
+</script>
