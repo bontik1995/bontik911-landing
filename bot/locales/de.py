@@ -4,8 +4,8 @@ SERVICES = {
     "site": {
         "emoji": "🌐",
         "title": "Websites und Landingpages",
-        "price": (400, 440),
-        "term": "Dauer 3–7 Tage",
+        "price": (590, 650),
+        "term": "Dauer 5–7 Tage",
         "lead": "Eine Seite, auf die Sie Kunden ohne Bauchweh schicken.\n"
                 "Kein Baukasten, keine Vorlage. Von Hand gebaut — deshalb lädt sie in einer "
                 "Sekunde und sieht aus wie sonst keine.",
@@ -23,8 +23,8 @@ SERVICES = {
     "bot": {
         "emoji": "🤖",
         "title": "Telegram-Bots",
-        "price": (500, 550),
-        "term": "Dauer 3 Tage – 3 Wochen",
+        "price": (450, 495),
+        "term": "Dauer 5–7 Tage",
         "lead": "Der Bot bucht Kunden ein, während Sie arbeiten.\n"
                 "Kein Autoresponder mit drei Knöpfen. Ein Assistent mit Kundendatenbank, "
                 "Buchung, Erinnerungen und Admin-Bereich.",
@@ -43,8 +43,8 @@ SERVICES = {
     "auto": {
         "emoji": "⚙️",
         "title": "KI-Agenten und Automatisierung",
-        "price": (450, 495),
-        "term": "Dauer ab 4 Tagen",
+        "price": (790, 870),
+        "term": "Dauer 7–10 Tage",
         "lead": "Routine, die sich von selbst erledigt.\n"
                 "Eine Anfrage kommt herein — und ab da läuft alles ohne Sie: ab in die Tabelle, "
                 "Antwort raus, Erinnerung gesetzt, Kunde eine Woche später zurückgeholt.",
@@ -62,8 +62,8 @@ SERVICES = {
     "video": {
         "emoji": "🎬",
         "title": "KI-Werbung: Videos und Fotos",
-        "price": (350, 385),
-        "term": "Monatspaket",
+        "price": (240, 265),
+        "term": "3 Videos, einmalig",
         "lead": "Werbung, für die es weder Filmteam noch Studio braucht.\n"
                 "Video und Fotos baue ich mit neuronalen Netzen. Ohne Schauspieler, ohne Miete, "
                 "ohne Verschieben auf „wenn das Wetter passt“ — von Ihnen braucht es nur ein Ja zum Skript.",
@@ -86,53 +86,53 @@ PACKAGES = [
         "id": "start",
         "title": "START",
         "badge": "",
-        "price": (400, 440),
-        "term": "Dauer 3–7 Tage · 14 Tage Gewährleistung",
-        "lead": "Eine Aufgabe, damit Sie schon diese Woche keine Anfragen mehr verlieren",
+        "price": (590, 650),
+        "term": "Dauer 5–7 Tage · 14 Tage Gewährleistung",
+        "lead": "Landingpage für eine Leistung oder eine Richtung",
         "yes": [
-            "Landingpage mit bis zu sechs Abschnitten oder Telegram-Bot mit Buchung",
-            "Mobile Version, auf echten Handys geprüft",
-            "Anfragen kommen in Telegram an",
-            "Analytics und Pixel — Werbung ist sofort möglich",
-            "Zwei Korrekturrunden nach der Übergabe",
+            "Landingpage mit bis zu sechs Blöcken in einer Sprache",
+            "Mobile Ansicht, Anfrageformular, Benachrichtigung in Telegram",
+            "Auswertung mit Ereignis beim erfolgreichen Absenden",
+            "Ich redigiere und strukturiere Ihre Texte und Fakten",
+            "Zwei Korrekturrunden im vereinbarten Umfang",
+            "Domain-Anbindung, Quelldateien und Anleitung",
         ],
-        "no": ["Mehrsprachigkeit", "Automatisierung und Video"],
+        "no": ["Weitere Sprachen, Shop, Kundenkonten", "Bot, Automatisierung und Video"],
     },
     {
         "id": "business",
-        "title": "BUSINESS",
+        "title": "TERMINE",
         "badge": "am häufigsten gewählt",
-        "price": (900, 980),
+        "price": (990, 1090),
         "term": "Dauer 10–14 Tage · 30 Tage Gewährleistung",
-        "lead": "Die Website bringt sie her, der Bot bucht sie ein. Das Duo, das die Abend-DMs schließt",
+        "lead": "Die Website bringt sie her, der Bot bucht sie ein — das Duo, das die Abend-DMs schließt",
         "yes": [
-            "Landingpage und Telegram-Bot, miteinander verbunden",
-            "Buchung, Bestätigung und Erinnerungen",
-            "Bis zu vier Sprachen mit Umschalter",
+            "Alles aus START",
+            "Telegram-Buchungsbot: Leistung wählen, freie Zeit, Bestätigung",
+            "Eine Erinnerung an den Kunden vor dem Termin",
             "Anfragen nach Telegram und in eine Google-Tabelle",
-            "Admin-Bereich: Texte und Rundmails ändern Sie selbst",
-            "Korrekturen ohne Limit im vereinbarten Rahmen",
-            "Video-Anleitung und Übergabegespräch",
+            "Leistungen, Preise und Zeitplan ändern Sie selbst",
+            "Bis zu vier Sprachen nach Ihren fertigen Übersetzungen",
+            "Zwei Korrekturrunden, Video-Anleitung und Übergabegespräch",
         ],
-        "no": [],
+        "no": ["Zahlung im Bot, mehrere Mitarbeiter, Rundmails"],
     },
     {
         "id": "system",
-        "title": "SYSTEM",
+        "title": "SMARTER EMPFANG",
         "badge": "",
-        "price": (1800, 1960),
+        "price": (1690, 1860),
         "term": "Dauer ab 3 Wochen · 60 Tage Gewährleistung",
-        "lead": "Alles zusammen plus Betreuung: die Werkzeuge laufen, und ich bleibe an Ihrer Seite",
+        "lead": "Website, Buchungsbot und KI-Berater in einem Telegram-Bot",
         "yes": [
-            "Alles aus BUSINESS",
-            "Ein KI-Agent beantwortet Fragen anhand Ihrer Preisliste",
-            "Automatisierung: Anfragen, Erinnerungen, Kundenrückholung",
-            "Acht KI-Videos pro Monat samt Skripten",
-            "Drohnenaufnahmen Ihrer Location",
-            "Drei Monate Support",
-            "Bericht einmal pro Woche: wie viele Anfragen und woher",
+            "Alles aus TERMINE",
+            "Der KI-Berater antwortet anhand Ihrer Materialien, statt sich etwas auszudenken",
+            "Wissensbasis: Preisliste, Leistungsbeschreibung und bis zu 30 Fragen mit Antworten",
+            "Schwierige Fragen gibt er an einen Menschen ab",
+            "Erfasst den Kontakt direkt im Gespräch",
+            "Geprüft an einem vereinbarten Satz typischer Fragen",
         ],
-        "no": [],
+        "no": ["KI-Agent mit Aktionen — eigene Leistung", "Video, Drohne und Wartung"],
     },
 ]
 
@@ -141,53 +141,51 @@ VIDEO_PACKAGES = [
         "id": "try",
         "title": "TEST · 3 Videos",
         "badge": "",
-        "price": (180, 195),
-        "term": "≈ 60 € pro Video · Dauer 5 Tage",
+        "price": (240, 265),
+        "term": "80 € pro Video · einmalig · Dauer 5 Tage",
         "lead": "Sehen, wie das an Ihrem Produkt aussieht, ohne sich für einen Monat zu binden",
         "yes": [
-            "Briefing vorab: wer Ihr Kunde ist, was wir verkaufen, worüber wir sprechen",
+            "Kurzes Briefing und drei abgestimmte Skripte",
             "Drei vertikale Videos, 15–30 Sek., für Reels, TikTok und Shorts",
-            "Ein Skript für jedes: Haken in den ersten drei Sekunden, Kernaussage, Aufruf",
-            "Wir stimmen den Text vor der Produktion ab — Fertiges wird nicht neu gemacht",
-            "Untertitel — 80 % schauen ohne Ton",
-            "Eine Korrekturrunde pro Video",
+            "Skript, Bildmaterial, Schnitt, Untertitel und Ton",
+            "Wir stimmen den Text vor der Produktion ab",
+            "Eine Korrekturrunde pro Video im Rahmen des Skripts",
         ],
-        "no": ["Contentplan für den Monat", "Drohne und Sprachversionen"],
+        "no": ["Contentplan für den Monat und Auswertung der Statistik", "Drohne und Sprachversionen"],
     },
     {
         "id": "work",
-        "title": "ARBEIT · 8 Videos",
+        "title": "REGULÄR · 8 Videos",
         "badge": "die sinnvolle Menge",
-        "price": (400, 440),
-        "term": "≈ 50 € pro Video · 17 % günstiger",
-        "lead": "Zwei Beiträge pro Woche — das Minimum, ab dem Algorithmen einen Account bemerken",
+        "price": (560, 620),
+        "term": "70 € pro Video · im Monat",
+        "lead": "Zwei Beiträge pro Woche — der Arbeitsrhythmus, in dem ein Account lebt",
         "yes": [
             "Alles aus dem Testpaket",
-            "Contentplan für den Monat: Themen und Formate in Rotation",
-            "Acht Videos, in Etappen über den Monat verteilt",
-            "Zwei Korrekturrunden pro Video",
-            "Ein Cover-Video für Website-Header oder Profil",
-            "Bericht zum Monatsende: was zu Ende geschaut wurde, was weggewischt, was wir ändern",
+            "Plan für acht Beiträge: Themen und Reihenfolge",
+            "Acht Videos, in Etappen nach vereinbartem Zeitplan",
+            "Bis zu zwei Korrekturrunden pro Video im Rahmen des Skripts",
+            "Ein statisches Cover für jedes Video nach Vorlage",
+            "Kurze monatliche Auswertung anhand Ihrer Statistik",
         ],
-        "no": [],
+        "no": ["Betreuung des Accounts, Veröffentlichung und Antworten auf Kommentare"],
     },
     {
         "id": "flow",
         "title": "FLOW · 15 Videos",
         "badge": "",
-        "price": (660, 720),
-        "term": "≈ 44 € pro Video · 27 % günstiger",
-        "lead": "Jeden Werktag ein Video plus echter Dreh vor Ort",
+        "price": (990, 1090),
+        "term": "66 € pro Video · im Monat",
+        "lead": "Dichter Contentstrom, wenn Reichweite aufgebaut werden soll",
         "yes": [
-            "Alles aus dem Arbeitspaket",
-            "Fünfzehn Videos — genug, um jeden Werktag zu posten",
-            "Drohnendreh in Ihrem Raum, Studio oder an Ihrer Location — ein Termin",
-            "Sprachversionen: ein Video → zwei bis drei Vertonungen für verschiedene Märkte",
-            "Avatar-Videos und Vertonung von Material, das Sie bereits haben",
-            "Korrekturen ohne Limit im vereinbarten Skript",
-            "Vorrang in der Warteschlange: dringendes Video zu einem Anlass, am selben Tag",
+            "Alles aus REGULÄR",
+            "Fünfzehn Videos und ein Plan für fünfzehn Beiträge",
+            "Bis zu zwei Korrekturrunden pro Video im Rahmen des Skripts",
+            "Vorlagen-Cover und kurze Auswertung der Statistik",
+            "Ein Gespräch bis 30 Minuten einmal im Monat",
+            "Auslieferung in Etappen nach vereinbartem Kalender",
         ],
-        "no": [],
+        "no": ["Drohne, Sprachversionen, Avatar und Eilproduktion"],
     },
 ]
 
@@ -224,12 +222,9 @@ CASES = [
 
 FAQ = [
     ("Wie lange dauert die Arbeit?",
-     "Website — 3 bis 14 Tage, je nach Umfang. Bot — 3 Tage bis 3 Wochen. Automatisierung — "
-     "ab 4 Tagen. Videopaket — ein Monat, die ersten Videos kommen aber schon in Woche eins.\n\n"
-     "Den genauen Termin nenne ich, sobald ich die Aufgabe verstanden habe — und verschiebe ihn nicht."),
+     "Landingpage — 5–7 Tage. Buchungsbot — 5–7 Tage. KI-Berater — 7–10 Tage. KI-Agent mit Aktionen — 10–15 Tage. Testvideos — etwa fünf Tage. Die Frist läuft ab Anzahlung, Erhalt der Materialien und abgestimmter Auftragsbeschreibung — und danach verschiebe ich sie nicht."),
     ("Wie läuft die Bezahlung?",
-     "50 % Anzahlung, der Rest vor der Übergabe von Zugängen und Quelldateien.\n\n"
-     "Ich nehme Karte, Wise, Revolut, Krypto, USDT. In Euro, Dollar oder Hrywnja, wie es Ihnen passt."),
+     "50 % Anzahlung, der Rest vor der Übergabe von Zugängen und Quelldateien. Video kann in vereinbarten Etappen bezahlt werden. Ich nehme Karte, Wise, Revolut, Krypto, USDT. In Euro, Dollar oder Hrywnja, wie es Ihnen passt."),
     ("Wem gehört das Ergebnis?",
      "Ihnen, vollständig. Bei der Übergabe bekommen Sie den gesamten Code, alle Zugänge und Dateien. "
      "Wollen Sie an einen anderen Entwickler übergeben oder selbst weiterbauen — nichts steht im Weg.\n\n"
@@ -239,21 +234,15 @@ FAQ = [
      "zurück, ohne Überredung und ohne „lassen Sie es uns nochmal versuchen“.\n\n"
      "Weiter geht es nur, wenn Sie mit der Richtung zufrieden sind."),
     ("Wie viele Korrekturen sind enthalten?",
-     "Von 2 bis unbegrenzt — die genaue Zahl steht in der Beschreibung jedes Pakets.\n\n"
-     "Eine Korrektur ist die Änderung von etwas bereits Abgestimmtem. Eine neue Funktion oder ein "
-     "zusätzlicher Bereich ist eigene Arbeit — das sage ich sofort und nenne den Preis."),
+     "Zwei Runden in jedem Paket. Eine Runde ist eine gesammelte Liste von Anmerkungen, kein endloses Hin und Her zu einem einzelnen Punkt. Eine Korrektur ändert etwas bereits Abgestimmtes; eine neue Funktion oder ein neuer Bereich ist eigene Arbeit — das sage ich sofort und nenne den Preis. Die Behebung meiner eigenen Fehler in der vereinbarten Funktionalität fällt unter die Gewährleistung und verbraucht keine Runde."),
     ("Arbeiten Sie mit meiner Branche?",
      "Ich habe für ein Massagestudio, für Fitness, eine Sportmarke, einen Personal Trainer und die "
      "Beauty-Branche gearbeitet.\n\nAber die Branche zählt weniger als die Aufgabe — schreiben Sie "
      "mir, wir klären es in 20 Minuten."),
     ("Und wenn Website oder Bot ausfallen?",
-     "Die Gewährleistung läuft 14 bis 60 Tage, je nach Leistung. Funktioniert etwas nicht mehr, "
-     "ohne dass Sie es verursacht haben, repariere ich es kostenlos.\n\n"
-     "Danach gibt es Support ab 30 € im Monat oder Einsätze nach Bedarf."),
+     "Die Gewährleistung läuft 14 Tage bei START, 30 bei TERMINE, 60 bei SMARTER EMPFANG. Einen Fehler in dem, was wir vereinbart haben, behebe ich kostenlos. Danach können Sie Wartung dazunehmen: Website 49 € im Monat, Bot oder KI ab 99 €, das ganze System ab 179 €. Oder Sie melden sich nach Bedarf."),
     ("Muss ich etwas zusätzlich kaufen?",
-     "Domain — rund 12 € im Jahr, läuft auf Ihren Namen. Das Hosting der Website ist kostenlos. "
-     "Der Bot braucht einen kleinen Server, etwa 5 $ im Monat.\n\nWerden kostenpflichtige Dienste "
-     "nötig, sage ich das vorher, vor Arbeitsbeginn."),
+     "Domain — rund 12 € im Jahr, läuft auf Ihren Namen. Das Hosting der Website ist kostenlos. Der Bot braucht einen kleinen Server, die KI wird pro Anfrage an das Modell abgerechnet. Diese Kosten liegen am besten auf Ihren eigenen Konten, und ich weise sie vor Arbeitsbeginn einzeln im Angebot aus."),
     ("Ich bin nicht technisch. Schaffe ich das?",
      "Ja. Sie bekommen mehr als das Ergebnis: eine Anleitung mit Video dazu, wie Sie Texte ändern, "
      "Anfragen ansehen und eine Rundmail starten.\n\nBleibt etwas unklar — ein 30-Minuten-Gespräch "
@@ -275,19 +264,10 @@ TEXTS = {
         "Ich antworte am selben Tag."
     ),
     "guarantees": (
-        "<b>Drei Versprechen, die ich halte</b>\n\n"
-        "<b>1. Gefällt das Konzept nicht — Anzahlung zurück.</b>\n"
-        "Den ersten Entwurf zeige ich in 2 Tagen. Passt die Richtung nicht — Geld vollständig zurück.\n\n"
-        "<b>2. Den Termin nenne ich einmal.</b>\n"
-        "Ich verschiebe die Deadline nicht und tauche nicht ab.\n\n"
-        "<b>3. Alles geht an Sie.</b>\n"
-        "Code, Zugänge, Quelldateien, Anleitungen. Sie sind nicht an mich gebunden.\n\n"
-        "<i>Gewährleistung: 14 Tage bei einfachen Projekten, 30 bei mittleren, 60 bei komplexen. "
-        "Geht etwas kaputt, ohne dass Sie es verursacht haben, repariere ich es kostenlos.</i>"
+        "<b>Drei Versprechen, die ich halte</b>\n\n<b>1. Gefällt das Konzept nicht — Anzahlung zurück.</b>\nDen ersten Entwurf zeige ich in 2 Tagen. Passt die Richtung nicht — Geld vollständig zurück.\n\n<b>2. Den Termin nenne ich einmal.</b>\nIch verschiebe die Deadline nicht und tauche nicht ab.\n\n<b>3. Alles geht an Sie.</b>\nCode, Zugänge, Quelldateien, Anleitungen. Sie sind nicht an mich gebunden.\n\n<i>14 Tage bei START, 30 bei TERMINE, 60 bei SMARTER EMPFANG. Einen Fehler in dem, was wir vereinbart haben, behebe ich kostenlos — und das verbraucht keine Korrekturrunde.</i>"
     ),
     "prices_intro": (
-        "Der Ab-Preis — den genauen nenne ich nach der Klärung der Aufgabe und verschiebe ihn "
-        "nicht mehr. 50 % Anzahlung."
+        "Der Ab-Preis gilt für den Basisumfang. Genaues Angebot und Auftragsbeschreibung werden vor Arbeitsbeginn abgestimmt. 50 % Anzahlung."
     ),
     "lead_start": (
         "Vier kurze Fragen — unter einer Minute.\n"

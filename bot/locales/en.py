@@ -4,8 +4,8 @@ SERVICES = {
     "site": {
         "emoji": "🌐",
         "title": "Websites and landing pages",
-        "price": (400, 440),
-        "term": "3–7 days",
+        "price": (590, 650),
+        "term": "5–7 days",
         "lead": "A site you're not embarrassed to send a client to.\n"
                 "Not a builder, not a template. Built by hand — so it loads in a second "
                 "and looks like nothing else out there.",
@@ -23,8 +23,8 @@ SERVICES = {
     "bot": {
         "emoji": "🤖",
         "title": "Telegram bots",
-        "price": (500, 550),
-        "term": "3 days – 3 weeks",
+        "price": (450, 495),
+        "term": "5–7 days",
         "lead": "The bot books clients while you work.\n"
                 "Not an auto-reply with three buttons. An assistant with a client base, "
                 "booking, reminders and an admin panel.",
@@ -43,8 +43,8 @@ SERVICES = {
     "auto": {
         "emoji": "⚙️",
         "title": "AI agents and automation",
-        "price": (450, 495),
-        "term": "from 4 days",
+        "price": (790, 870),
+        "term": "7–10 days",
         "lead": "The routine that runs itself.\n"
                 "An enquiry comes in — and everything moves without you: into a sheet, "
                 "an answer sent, a reminder set, the client brought back a week later.",
@@ -62,8 +62,8 @@ SERVICES = {
     "video": {
         "emoji": "🎬",
         "title": "AI advertising: video and photo",
-        "price": (350, 385),
-        "term": "monthly package",
+        "price": (240, 265),
+        "term": "3 videos, one-off",
         "lead": "Advertising that needs no film crew and no studio.\n"
                 "I build the video and the photos with neural networks. No actors, no rentals, "
                 "no postponing until \"the weather is right\" — all you do is approve the script.",
@@ -86,53 +86,53 @@ PACKAGES = [
         "id": "start",
         "title": "START",
         "badge": "",
-        "price": (400, 440),
-        "term": "3–7 days · 14-day warranty",
-        "lead": "One task, so you stop losing enquiries this week",
+        "price": (590, 650),
+        "term": "5–7 days · 14-day warranty",
+        "lead": "A landing page for one service or one direction",
         "yes": [
-            "A landing page up to six screens, or a Telegram bot with booking",
-            "Mobile version tested on real phones",
-            "Enquiries arrive in Telegram",
-            "Analytics and Pixel — you can run ads right away",
-            "Two rounds of edits after delivery",
+            "A landing page of up to six blocks in one language",
+            "Mobile layout, enquiry form, notification to Telegram",
+            "Analytics with a successful-submission event",
+            "I edit and structure your own texts and facts",
+            "Two rounds of edits within the agreed brief",
+            "Domain setup, source files and instructions",
         ],
-        "no": ["Multiple languages", "Automation and video"],
+        "no": ["Extra languages, a shop, user dashboards", "A bot, automation and video"],
     },
     {
         "id": "business",
-        "title": "BUSINESS",
+        "title": "BOOKING",
         "badge": "most popular",
-        "price": (900, 980),
+        "price": (990, 1090),
         "term": "10–14 days · 30-day warranty",
-        "lead": "The site brings them in, the bot books them. The pair that clears your evening DMs",
+        "lead": "The site brings them in, the bot books them — the pair that clears your evening DMs",
         "yes": [
-            "A landing page and a Telegram bot, wired together",
-            "Booking, confirmation and reminders",
-            "Up to four languages with a switcher",
+            "Everything in START",
+            "A Telegram booking bot: pick a service, a free slot, confirmation",
+            "One reminder to the client before the visit",
             "Enquiries to Telegram and to a Google Sheet",
-            "Admin panel: you change texts and broadcasts yourself",
-            "Unlimited edits within what we agreed",
-            "Video walkthrough and a handover call",
+            "You change services, prices and the schedule yourself",
+            "Up to four languages from your own translations",
+            "Two rounds of edits, a video walkthrough and a handover call",
         ],
-        "no": [],
+        "no": ["In-bot payment, several specialists, broadcasts"],
     },
     {
         "id": "system",
-        "title": "SYSTEM",
+        "title": "SMART INTAKE",
         "badge": "",
-        "price": (1800, 1960),
+        "price": (1690, 1860),
         "term": "from 3 weeks · 60-day warranty",
-        "lead": "Everything together plus ongoing support: the tools run and I stay close by",
+        "lead": "A site, a booking bot and an AI consultant in the same Telegram bot",
         "yes": [
-            "Everything in BUSINESS",
-            "An AI agent answers questions from your price list",
-            "Automation: enquiries, reminders, client win-backs",
-            "Eight AI videos a month, scripts included",
-            "Drone footage of your location",
-            "Three months of support",
-            "A weekly report: how many enquiries and where from",
+            "Everything in BOOKING",
+            "The AI consultant answers from your materials instead of inventing",
+            "A knowledge base: price list, service descriptions and up to 30 questions with answers",
+            "Hands difficult questions to a human",
+            "Collects the contact right in the conversation",
+            "Tested on an agreed set of typical questions",
         ],
-        "no": [],
+        "no": ["An AI agent that acts — a separate service", "Video, drone and maintenance"],
     },
 ]
 
@@ -141,53 +141,51 @@ VIDEO_PACKAGES = [
         "id": "try",
         "title": "TRIAL · 3 videos",
         "badge": "",
-        "price": (180, 195),
-        "term": "≈ €60 per video · 5 days",
+        "price": (240, 265),
+        "term": "€80 per video · one-off · 5 days",
         "lead": "See how it looks on your product without committing to a month",
         "yes": [
-            "A briefing first: who your client is, what we're selling, what we're saying",
+            "A short brief and three agreed scripts",
             "Three vertical videos, 15–30 sec, for Reels, TikTok and Shorts",
-            "A script for each: a hook in the first three seconds, the point, the call to action",
-            "We agree on the text before production — we don't redo finished work",
-            "Subtitles — 80% watch without sound",
-            "One round of edits per video",
+            "Script, visuals, editing, subtitles and sound",
+            "We agree on the text before production",
+            "One round of edits per video within the script",
         ],
-        "no": ["A content plan for the month", "Drone and language versions"],
+        "no": ["A monthly content plan and stats review", "Drone and language versions"],
     },
     {
         "id": "work",
-        "title": "WORKING · 8 videos",
+        "title": "REGULAR · 8 videos",
         "badge": "the volume that works",
-        "price": (400, 440),
-        "term": "≈ €50 per video · 17% better value",
-        "lead": "Two posts a week — the minimum at which algorithms notice an account at all",
+        "price": (560, 620),
+        "term": "€70 per video · per month",
+        "lead": "Two posts a week — the working rhythm that keeps an account alive",
         "yes": [
             "Everything in TRIAL",
-            "A content plan for the month: topics and formats in rotation",
-            "Eight videos, delivered in batches through the month",
-            "Two rounds of edits per video",
-            "A cover video for your site header or profile",
-            "An end-of-month report: what got watched, what got scrolled, what we change",
+            "A plan for eight posts: topics and running order",
+            "Eight videos, delivered in batches on an agreed schedule",
+            "Up to two rounds of edits per video within the script",
+            "A static cover for each video from an agreed template",
+            "A short monthly review based on your own stats",
         ],
-        "no": [],
+        "no": ["Running the account, posting and replying to comments"],
     },
     {
         "id": "flow",
         "title": "FLOW · 15 videos",
         "badge": "",
-        "price": (660, 720),
-        "term": "≈ €44 per video · 27% better value",
-        "lead": "A video every weekday plus a real shoot on location",
+        "price": (990, 1090),
+        "term": "€66 per video · per month",
+        "lead": "A dense stream of content when you need to build reach",
         "yes": [
-            "Everything in WORKING",
-            "Fifteen videos — enough to post every weekday",
-            "A drone shoot of your gym, studio or location — one visit",
-            "Language versions: one video → two or three voiceovers for different markets",
-            "Avatar videos and dubbing for footage you already have",
-            "Unlimited edits within the agreed script",
-            "Priority in the queue: an urgent video for a trending topic, same day",
+            "Everything in REGULAR",
+            "Fifteen videos and a plan for fifteen posts",
+            "Up to two rounds of edits per video within the script",
+            "Template covers and a short stats review",
+            "A call of up to 30 minutes once a month",
+            "Delivered in batches on an agreed calendar",
         ],
-        "no": [],
+        "no": ["Drone, language versions, avatars and rush production"],
     },
 ]
 
@@ -224,12 +222,9 @@ CASES = [
 
 FAQ = [
     ("How long does the work take?",
-     "A website — 3 to 14 days depending on complexity. A bot — 3 days to 3 weeks. "
-     "Automation — from 4 days. A video package — a month, though the first videos arrive "
-     "in week one.\n\nI name the exact deadline once I understand the task — and I don't move it."),
+     "A landing page — 5–7 days. A booking bot — 5–7 days. An AI consultant — 7–10 days. An AI agent that acts — 10–15 days. Trial videos — about five days. The clock starts after the deposit, the materials and the agreed brief — and I don't move it afterwards."),
     ("How does payment work?",
-     "50% deposit, the rest before I hand over access and source files.\n\n"
-     "I take cards, Wise, Revolut, crypto, USDT. In euros, dollars or hryvnia, whichever suits you."),
+     "50% deposit, the rest before I hand over access and source files. Video can be paid for in agreed batches. I take cards, Wise, Revolut, crypto, USDT. In euros, dollars or hryvnia, whichever suits you."),
     ("Who owns the result?",
      "You do, entirely. On delivery I hand over all the code, access and files. If you want to "
      "pass it to another developer or extend it yourself, nothing stops you.\n\n"
@@ -239,21 +234,15 @@ FAQ = [
      "no persuading and no \"let's try once more\".\n\n"
      "We only carry on if you're happy with the direction."),
     ("How many rounds of edits are included?",
-     "From 2 to unlimited — the exact number is in each package description.\n\n"
-     "An edit means changing something we already agreed on. A new feature or an extra section "
-     "is separate work — I'll say so straight away and give you the price."),
+     "Two rounds in every package. A round is one collected list of notes, not an endless back-and-forth over a single point. An edit changes something we already agreed; a new feature or section is separate work — I'll say so straight away and give you the price. Fixing my own mistakes in the agreed functionality falls under the warranty and doesn't use up your rounds."),
     ("Do you work with my industry?",
      "I've done projects for a massage studio, fitness, a sports brand, a personal trainer "
      "and the beauty industry.\n\nBut the industry matters less than the task — write to me "
      "and we'll figure it out in 20 minutes."),
     ("What if the site or the bot breaks?",
-     "The warranty runs 14 to 60 days depending on the service. If something stops working "
-     "and it isn't your doing, I fix it free.\n\n"
-     "After that you can take support from €30 a month or come back as needed."),
+     "The warranty runs 14 days on START, 30 on BOOKING, 60 on SMART INTAKE. A mistake in what we agreed I fix free. After that you can take maintenance: website €49 a month, bot or AI from €99, the whole system from €179. Or come back as needed."),
     ("Do I need to buy anything separately?",
-     "A domain — around €12 a year, registered in your name. Website hosting is free. "
-     "The bot needs a small server, about $5 a month.\n\nIf any paid services are needed, "
-     "I tell you up front, before the work starts."),
+     "A domain — around €12 a year, registered in your name. Website hosting is free. The bot needs a small server, and the AI is billed per request to the model. These are best kept on your own accounts, and I list them as separate lines in the quote before work starts."),
     ("I'm not technical. Will I manage?",
      "Yes. You get more than the result: instructions with a video walkthrough on changing "
      "texts, viewing enquiries and running a broadcast.\n\nIf anything is unclear, a 30-minute "
@@ -275,19 +264,10 @@ TEXTS = {
         "I reply the same day."
     ),
     "guarantees": (
-        "<b>Three promises I keep</b>\n\n"
-        "<b>1. Don't like the concept — I return the deposit.</b>\n"
-        "I show the first draft within 2 days. Wrong direction — I return the money in full.\n\n"
-        "<b>2. I name the deadline once.</b>\n"
-        "I don't move the date and I don't disappear.\n\n"
-        "<b>3. Everything is handed to you.</b>\n"
-        "Code, access, source files, instructions. You're not tied to me.\n\n"
-        "<i>Warranty: 14 days for simple projects, 30 for medium, 60 for complex ones. "
-        "If it breaks and it's not your doing, I fix it free.</i>"
+        "<b>Three promises I keep</b>\n\n<b>1. Don't like the concept — I return the deposit.</b>\nI show the first draft within 2 days. Wrong direction — I return the money in full.\n\n<b>2. I name the deadline once.</b>\nI don't move the date and I don't disappear.\n\n<b>3. Everything is handed to you.</b>\nCode, access, source files, instructions. You're not tied to me.\n\n<i>14 days on START, 30 on BOOKING, 60 on SMART INTAKE. A mistake in what we agreed I fix free, and it doesn't use up your rounds of edits.</i>"
     ),
     "prices_intro": (
-        "The \"from\" price — I name the exact one after we break down the task, "
-        "and it doesn't move. 50% deposit."
+        "The \"from\" price covers the base scope. The exact quote and brief are agreed before work starts. 50% deposit."
     ),
     "lead_start": (
         "Four short questions — under a minute.\n"
