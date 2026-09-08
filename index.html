@@ -784,14 +784,63 @@ details li{margin-bottom:7px}
 .plans-foot a:hover{border-color:var(--em)}
 
 /* ——— карточка отзыва ——— */
-.rev{padding:24px 24px;background:rgba(6,25,21,.68);
-  -webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);
-  box-shadow:inset 0 0 0 1px rgba(65,201,190,.14);
-  transition:box-shadow .35s,background .35s}
-.rev:hover{background:rgba(13,44,36,.62);box-shadow:inset 0 0 0 1px var(--line-2),0 20px 50px rgba(0,0,0,.35)}
-.rev q{display:block;font-size:15.5px;line-height:1.5;color:#DEEEE9}
-.rev .who{margin-top:20px;display:flex;align-items:center;gap:12px}
-.rev .who img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
+/* ——— отзывы: карточки веером, центральная выделена ———
+   Порядок карточек живёт в JS: сдвиг переставляет массив, позиции
+   пересчитываются, а перескочившая через край карточка ставится без
+   анимации — иначе она пролетала бы через весь экран. */
+.stg{position:relative;width:100%;height:648px;margin-top:50px;overflow:hidden;
+  --stg:380px;--stg-h:412px;touch-action:pan-y}
+.stg-card{position:absolute;left:50%;top:50%;width:var(--stg);height:var(--stg-h);
+  padding:34px 32px;cursor:pointer;border:2px solid var(--line);
+  background:rgba(6,25,21,.92);color:var(--text);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  clip-path:polygon(46px 0,calc(100% - 46px) 0,100% 46px,100% 100%,
+    calc(100% - 46px) 100%,46px 100%,0 100%,0 0);
+  transition:transform .5s var(--ease),background .5s,border-color .5s,box-shadow .5s}
+.stg-card:hover{border-color:var(--line-2)}
+.stg-card--center{z-index:10;background:var(--em);color:#04100C;border-color:var(--em);
+  box-shadow:0 8px 0 4px rgba(18,226,154,.2)}
+.stg-card--center:hover{border-color:var(--em)}
+/* косая черта, срезающая правый верхний угол */
+.stg-cut{position:absolute;right:-2px;top:44px;width:120px;height:2px;
+  background:var(--line);transform-origin:top right;transform:rotate(45deg)}
+.stg-card--center .stg-cut{background:rgba(4,16,12,.3)}
+.stg-badge{width:52px;height:52px;margin-bottom:18px;display:grid;place-content:center;
+  background:rgba(18,226,154,.12);box-shadow:3px 3px 0 rgba(4,16,12,.5)}
+.stg-badge img{width:52px;height:52px;object-fit:cover}
+.stg-badge svg{width:24px;height:24px}
+.stg-card--center .stg-badge{background:rgba(4,16,12,.14);box-shadow:3px 3px 0 rgba(4,16,12,.25)}
+.stg-card--center .stg-badge svg line{stroke:#04100C}
+.stg-card--center .stg-badge svg circle{fill:#04100C}
+.stg-q{display:block;font-size:16px;line-height:1.42;font-weight:500;letter-spacing:-.01em}
+.stg-foot{position:absolute;left:32px;right:32px;bottom:28px}
+.stg-by{font-size:13.5px;font-style:italic;color:var(--muted)}
+.stg-card--center .stg-by{color:rgba(4,16,12,.75)}
+.stg-by b{font-style:normal;font-weight:600;color:var(--text)}
+.stg-card--center .stg-by b{color:#04100C}
+a.stg-by:hover b{color:var(--em)}
+.stg-card--center a.stg-by:hover b{color:#04100C;text-decoration:underline}
+.stg-tr{display:block;margin-top:7px;font-family:var(--f-mono);font-size:9.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-style:normal}
+.stg-card--center .stg-tr{color:rgba(4,16,12,.5)}
+.stg-nav{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:20}
+.stg-nav button{width:54px;height:54px;display:grid;place-content:center;cursor:pointer;
+  background:rgba(6,25,21,.92);border:2px solid var(--line);color:var(--text);
+  transition:background .25s,border-color .25s,color .25s}
+.stg-nav button:hover{background:var(--em);border-color:var(--em);color:#04100C}
+.stg-nav svg{width:22px;height:22px}
+@media (max-width:860px){.stg{--stg:300px;--stg-h:392px;height:540px}
+  .stg-card{padding:26px 24px}.stg-q{font-size:14.5px;line-height:1.4}
+  .stg-foot{left:24px;right:24px;bottom:22px}}
+@media (max-width:520px){.stg{--stg:272px;--stg-h:404px;height:544px}
+  .stg-card{padding:22px 20px}
+  .stg-q{font-size:13.6px;line-height:1.38}
+  .stg-badge{width:42px;height:42px;margin-bottom:12px}
+  .stg-foot{left:20px;right:20px;bottom:18px}
+  .stg-by{font-size:12.5px}
+  .stg-nav button{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){.stg-card{transition:none}}
 .rev-tr{display:block;margin-top:12px;font-family:var(--f-mono);font-size:10px;
   letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-style:normal}
 .rev-link{display:block;transition:color .2s}
@@ -808,21 +857,6 @@ details li{margin-bottom:7px}
   border:1px dashed rgba(240,200,106,.42);background:rgba(240,200,106,.07)}
 
 /* ——— 3D-карусель отзывов ——— */
-.rev3d{position:relative;margin-top:56px;height:min(80vh,780px);overflow:hidden;perspective:1200px;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent),
-                     linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent),
-             linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
-  mask-composite:intersect}
-.rev3d-stage{position:absolute;top:-18%;left:-10%;width:120%;height:136%;
-  display:flex;gap:18px;transform-style:preserve-3d;
-  transform:rotateX(16deg) rotateY(-9deg) rotateZ(14deg) translateZ(-70px)}
-.rev-col{flex:1 1 0;min-width:0;overflow:hidden}
-.rev-track{display:flex;flex-direction:column;gap:18px;
-  animation:marq var(--dur,46s) linear infinite;will-change:transform}
-.rev-col[data-dir="up"] .rev-track{animation-direction:reverse}
-.rev3d:hover .rev-track{animation-play-state:paused}
 @keyframes marq{
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(0,calc(-50% - 9px),0)}   /* половина трека + половина зазора = бесшовный стык */
@@ -883,11 +917,9 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:56px
   .stat{min-width:0;padding:16px 26px 8px 0;margin-right:26px;border-bottom:0;
     border-right:1px solid var(--line)}
   .stat:last-child{border-right:0;margin-right:0}
-  .rev-col:nth-child(4){display:none}
   .plans{grid-template-columns:1fr;gap:16px;max-width:620px;margin-inline:auto}
   .plan-wrap--hero{margin-top:0}
   .plan--hero{animation:none}
-  .rev3d-stage{transform:rotateX(14deg) rotateY(-8deg) rotateZ(14deg) translateZ(-60px)}
   .pains{grid-template-columns:1fr;gap:34px}
   .pains-head{position:static}
   .three-grid{grid-template-columns:1fr;gap:40px}
@@ -919,13 +951,6 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:56px
   footer{padding-bottom:110px}
   .scroll-cue{display:none}
   .msg:nth-child(even){margin-left:0}
-  .rev-col:nth-child(3){display:none}
-  .rev3d{height:min(72vh,620px);margin-top:40px}
-  .rev3d-stage{top:-14%;left:-4%;width:108%;height:130%;gap:12px;
-    transform:rotateX(10deg) rotateY(-5deg) rotateZ(8deg) translateZ(-20px)}
-  .rev-track{gap:12px}
-  @keyframes marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(-50% - 6px),0)}}
-  .rev{padding:20px 18px;background:rgba(6,25,21,.74)}
   .rev q{font-size:14.8px}
   /* на телефоне блюр слабее (дешевле для GPU), плотность чуть выше */
   .msg,.case,.rev,.promise,.feat li,details,.faq{
@@ -951,12 +976,6 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:56px
   .term span{font-size:11px}
   .promise em{font-size:4.4rem}
   /* отзывы: одна колонка, наклон почти убран — иначе текст режется по краям */
-  .rev-col:nth-child(n+2){display:none}
-  .rev3d{height:min(68vh,540px)}
-  .rev3d-stage{top:-10%;left:0;width:100%;height:122%;
-    transform:rotateX(9deg) rotateY(0deg) rotateZ(0deg) translateZ(0)}
-  .rev3d{-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
-         mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
   .rev{padding:20px;background:rgba(6,25,21,.78)}
   .rev q{font-size:15px}
 }
@@ -978,13 +997,8 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:56px
   .backdrop-layer{transform:translateX(0)}
   [data-menu-fade]{opacity:1;transform:none}
   .bg-shape.active .shape-element{animation:none;opacity:1}
-  .rev3d{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}
-  .rev3d-stage{position:static;width:100%;height:auto;transform:none;flex-wrap:wrap}
-  .rev-col{overflow:visible}
-  .rev-track{animation:none}
   .plan--hero{animation:none}
   .price-value{transition:none}
-  .rev-col:nth-child(n+3){display:none}
   .hero-sticky{position:static;min-height:100svh;height:auto}
   #bg .bg-media{transform:none}
   .hero-in{transform:none;opacity:1}
@@ -1884,12 +1898,14 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:56px
     </div>
   </div>
 
-  <div class="rev3d rv">
-    <div class="rev3d-stage" id="rev3d">
-      <div class="rev-col" data-dir="down" style="--dur:44s"><div class="rev-track"></div></div>
-      <div class="rev-col" data-dir="up"   style="--dur:56s"><div class="rev-track"></div></div>
-      <div class="rev-col" data-dir="down" style="--dur:50s"><div class="rev-track"></div></div>
-      <div class="rev-col" data-dir="up"   style="--dur:62s"><div class="rev-track"></div></div>
+  <div class="stg rv" id="stg" aria-roledescription="carousel" aria-label="Отзывы клиентов">
+    <div class="stg-nav">
+      <button type="button" id="stgPrev" aria-label="Предыдущий отзыв">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" id="stgNext" aria-label="Следующий отзыв">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -2738,54 +2754,112 @@ if (matchMedia("(pointer:fine)").matches && !RM){
    экранах лишние колонки можно просто спрятать — ничего не потеряется.
    ========================================================================== */
 (function(){
-  const stage = document.getElementById("rev3d");
+  const stage = document.getElementById("stg");
   if (!stage) return;
-
-  /* заглушки: видны, пока CONFIG.REVIEWS пуст */
-  const DEMO = I18N_DYN.demo;
 
   const own = (CONFIG.REVIEWS && (CONFIG.REVIEWS[LANG] || CONFIG.REVIEWS.ru)) || [];
   const demo = !own.length;
   const list = demo ? DEMO : own;
+  const note = document.getElementById("revDemoNote");
+  if (note) note.hidden = !demo;
+  if (!list.length) return;
+
   /* отзывы написаны по-русски: на других языках честно помечаем перевод */
   const TRANSLATED = { ru:"", uk:"переклад з російської", en:"translated from Russian",
                        de:"aus dem Russischen übersetzt" }[LANG] || "";
-  const note = document.getElementById("revDemoNote");
-  if (note) note.hidden = !demo;
 
   const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const MARK = `<span class="mark"><svg viewBox="0 0 76 76" aria-hidden="true">
+  const MARK = `<svg viewBox="0 0 76 76" aria-hidden="true">
       <g fill="none" stroke="#12E29A" stroke-width="5"><line x1="28" y1="26" x2="28" y2="54"/><line x1="28" y1="26" x2="54" y2="40"/><line x1="28" y1="54" x2="54" y2="40"/></g>
-      <g fill="#12E29A"><circle cx="28" cy="26" r="6"/><circle cx="28" cy="54" r="6"/><circle cx="54" cy="40" r="8"/></g></svg></span>`;
+      <g fill="#12E29A"><circle cx="28" cy="26" r="6"/><circle cx="28" cy="54" r="6"/><circle cx="54" cy="40" r="8"/></g></svg>`;
 
-  /* link — профиль клиента. Ставим только тем, кто разрешил его показать:
-     проверяемый отзыв весит больше анонимного. Нет ссылки — обычный текст. */
-  const card = r => {
-    const who = `${r.name ? `<b>${esc(r.name)}</b>` : ""}<i>${esc(r.role)}</i>`;
-    return `<article class="rev">
-      <q>${esc(r.text)}</q>
-      <div class="who">
-        ${r.photo ? `<img src="${esc(r.photo)}" alt="${esc(r.name)}" loading="lazy">` : MARK}
-        ${r.link
-          ? `<a class="rev-link" href="${esc(r.link)}" target="_blank" rel="noopener nofollow">${who}</a>`
-          : `<span>${who}</span>`}
-      </div>
-      ${!demo && TRANSLATED ? `<em class="rev-tr">${esc(TRANSLATED)}</em>` : ""}
-    </article>`;
-  };
-
-  const cols = stage.querySelectorAll(".rev-col");
-  cols.forEach((col, i) => {
-    /* своя точка старта у каждой колонки — колонки не выглядят одинаково */
-    const shift = (i * 2) % list.length;
-    const order = list.slice(shift).concat(list.slice(0, shift));
-    /* повторяем, пока карточек не хватит на высоту экрана */
-    const times = Math.max(1, Math.ceil(5 / order.length));
-    let half = "";
-    for (let n = 0; n < times; n++) half += order.map(card).join("");
-    /* трек = две одинаковые половины: сдвиг на 50% даёт бесшовный цикл */
-    col.querySelector(".rev-track").innerHTML = half + half;
+  /* карточки создаются один раз и дальше только переставляются */
+  const cards = list.map(r => {
+    const el = document.createElement("article");
+    el.className = "stg-card";
+    const who = `${r.name ? `<b>${esc(r.name)}</b>` : ""}${r.name && r.role ? " · " : ""}${esc(r.role || "")}`;
+    el.innerHTML =
+      `<span class="stg-cut" aria-hidden="true"></span>
+       <div class="stg-badge" aria-hidden="true">${r.photo ? `<img src="${esc(r.photo)}" alt="" loading="lazy">` : MARK}</div>
+       <q class="stg-q">${esc(r.text)}</q>
+       <div class="stg-foot">
+         ${r.link
+           ? `<a class="stg-by" href="${esc(r.link)}" target="_blank" rel="noopener nofollow">${who} ↗</a>`
+           : `<span class="stg-by">${who}</span>`}
+         ${!demo && TRANSLATED ? `<em class="stg-tr">${esc(TRANSLATED)}</em>` : ""}
+       </div>`;
+    stage.insertBefore(el, stage.firstChild);
+    return el;
   });
+
+  let order = cards.slice();
+
+  function place(instant){
+    const size = parseFloat(getComputedStyle(stage).getPropertyValue("--stg")) || 380;
+    const half = Math.floor(order.length / 2);
+    order.forEach((el, i) => {
+      const pos = i - half;
+      const center = pos === 0;
+      const odd = Math.abs(pos) % 2 === 1;
+      if (instant && instant.has(el)) el.style.transition = "none";
+      el.classList.toggle("stg-card--center", center);
+      el.style.zIndex = center ? 10 : 5 - Math.abs(pos);
+      el.style.transform =
+        `translate(-50%, -50%) translateX(${(size / 1.5) * pos}px) ` +
+        `translateY(${center ? -58 : odd ? 14 : -14}px) ` +
+        `rotate(${center ? 0 : odd ? 2.5 : -2.5}deg)`;
+      el.setAttribute("aria-hidden", Math.abs(pos) > 1 ? "true" : "false");
+    });
+    if (instant && instant.size){
+      /* два кадра — чтобы браузер успел применить положение без анимации */
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        instant.forEach(el => { el.style.transition = ""; });
+      }));
+    }
+  }
+
+  function move(steps){
+    if (!steps) return;
+    const jumped = new Set();
+    for (let i = 0; i < Math.abs(steps); i++){
+      const el = steps > 0 ? order.shift() : order.pop();
+      if (!el) return;
+      steps > 0 ? order.push(el) : order.unshift(el);
+      jumped.add(el);          /* перескочила через край — ставим без перелёта */
+    }
+    place(jumped);
+  }
+
+  cards.forEach(el => el.addEventListener("click", () => {
+    const pos = order.indexOf(el) - Math.floor(order.length / 2);
+    move(pos);
+  }));
+  document.getElementById("stgPrev").addEventListener("click", () => { move(-1); hold(); });
+  document.getElementById("stgNext").addEventListener("click", () => { move(1);  hold(); });
+
+  /* свайп на телефоне */
+  let x0 = null;
+  stage.addEventListener("pointerdown", e => { x0 = e.clientX; }, {passive:true});
+  stage.addEventListener("pointerup", e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 45){ move(dx < 0 ? 1 : -1); hold(); }
+  }, {passive:true});
+
+  /* сам листает раз в 6 секунд; пауза при наведении и после ручного шага */
+  let timer = 0, paused = false;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(){ if (!paused && !document.hidden) move(1); }
+  function run(){ if (!calm){ clearInterval(timer); timer = setInterval(tick, 6000); } }
+  function hold(){ run(); }
+  stage.addEventListener("pointerenter", () => { paused = true; });
+  stage.addEventListener("pointerleave", () => { paused = false; });
+  stage.addEventListener("focusin",  () => { paused = true; });
+  stage.addEventListener("focusout", () => { paused = false; });
+
+  place();
+  run();
+  addEventListener("resize", () => place());
 })();
 
 /* ==========================================================================
