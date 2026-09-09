@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ЗАМЕНИТЬ-НА-АДРЕС-САЙТА/sitemap.xml
+Sitemap: https://bontik911.vercel.app/sitemap.xml

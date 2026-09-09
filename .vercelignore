@@ -3,8 +3,14 @@ backups/
 отзывы/
 хироу /
 reels/
+.agents/
+.claude/
 *.md
-font-*.html
+font-1.html
+font-2.html
+font-3.html
 fonts.html
 skills-lock.json
 assets/*.png
+netlify.toml
+.netlifyignore
