@@ -1,0 +1,10 @@
+bot/
+backups/
+отзывы/
+хироу /
+reels/
+*.md
+font-*.html
+fonts.html
+skills-lock.json
+assets/*.png
