@@ -2371,6 +2371,33 @@ document.querySelectorAll(".afb").forEach(el => {
 
 const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ---------- страховка автозапуска роликов ----------
+   Режим энергосбережения на телефоне и встроенные браузеры соцсетей
+   (Instagram, Facebook) часто запрещают автозапуск: play() отклоняется,
+   и на месте видео навсегда остаётся постер. Ловим отказ и стартуем
+   ролики при первом касании экрана — для человека это незаметно. */
+const VWAIT = new Set();
+let vArmed = false;
+const VWAKE = ["touchstart", "pointerdown", "click", "scroll"];
+
+function vwake(){
+  VWAIT.forEach(v => { if (v.src) v.play().catch(() => {}); });
+  VWAIT.clear();
+  vArmed = false;
+  VWAKE.forEach(e => removeEventListener(e, vwake));
+}
+
+function vplay(v){
+  if (!v || RM) return;
+  const p = v.play();
+  if (p && p.catch) p.catch(() => {
+    VWAIT.add(v);
+    if (vArmed) return;
+    vArmed = true;
+    VWAKE.forEach(e => addEventListener(e, vwake, {passive:true, once:true}));
+  });
+}
+
 /* ==========================================================================
    ПОЛНОЭКРАННОЕ МЕНЮ
    Открытие/закрытие — классом, вся анимация в CSS (панели, пункты, фигуры).
@@ -2757,7 +2784,7 @@ document.querySelectorAll(".q").forEach(q => {
           try { v.currentTime = Math.max(0, v.duration - 1.2); } catch(e){}
         }, {once:true});
       }
-      if (!RM) v.play().catch(() => {});
+      vplay(v);
       ob.disconnect();
     }
   }, {rootMargin:"300px"}).observe(v);
@@ -2769,7 +2796,7 @@ if (aiVid){
   new IntersectionObserver((es, ob) => {
     if (es[0].isIntersecting){
       if (!aiVid.src){ aiVid.src = aiVid.dataset.src; }
-      if (!RM) aiVid.play().catch(() => {});
+      vplay(aiVid);
       ob.disconnect();
     }
   }, {rootMargin:"300px"}).observe(aiVid);
@@ -2915,8 +2942,8 @@ if (hero && sticky && heroVid && bg){
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const smooth = (v, a, b) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
-  if (!RM) heroVid.play().catch(() => {});
-  heroVid.addEventListener("loadeddata", () => { if (!RM) heroVid.play().catch(() => {}); }, {once:true});
+  vplay(heroVid);
+  heroVid.addEventListener("loadeddata", () => vplay(heroVid), {once:true});
 
   function frame(){
     /* текст первого экрана уходит вверх и растворяется */
@@ -2940,7 +2967,7 @@ if (hero && sticky && heroVid && bg){
     bg.style.setProperty("--sw", sw.toFixed(3));
     if (bgVid2){
       if (!bgVid2.src && ep > .12) bgVid2.src = lite ? bgVid2.dataset.lite : bgVid2.dataset.full;
-      if (sw > .02){ if (!RM && bgVid2.paused) bgVid2.play().catch(() => {}); }
+      if (sw > .02){ if (bgVid2.paused) vplay(bgVid2); }
       else if (!bgVid2.paused) bgVid2.pause();
     }
     bg.style.setProperty("--bright", (.70 + lift * .28).toFixed(3));
@@ -2966,9 +2993,9 @@ if (hero && sticky && heroVid && bg){
   /* вкладка ушла из виду — ролик не крутим впустую */
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible"){
-      if (!RM) heroVid.play().catch(() => {});
-      if (!RM && bgVid2 && bgVid2.src && parseFloat(getComputedStyle(bg).getPropertyValue("--sw")) > .02){
-        bgVid2.play().catch(() => {});
+      vplay(heroVid);
+      if (bgVid2 && bgVid2.src && parseFloat(getComputedStyle(bg).getPropertyValue("--sw")) > .02){
+        vplay(bgVid2);
       }
     } else {
       heroVid.pause();

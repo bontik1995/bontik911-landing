@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Проверка телефона</title>
+<style>
+  :root{--bg:#0b0f0d;--fg:#e8f5ef;--dim:#7d938a;--ok:#2fe39a;--bad:#ff6b6b;--line:#1e2a25}
+  *{box-sizing:border-box}
+  body{margin:0;padding:20px 16px 60px;background:var(--bg);color:var(--fg);
+       font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  h1{font-size:22px;margin:0 0 4px}
+  p.sub{color:var(--dim);margin:0 0 22px;font-size:14px}
+  .row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+  .row b{flex:none;width:26px;font-size:19px;line-height:1.3}
+  .row .t{flex:1;min-width:0}
+  .row .t i{display:block;font-style:normal;color:var(--dim);font-size:13px;margin-top:2px;word-break:break-word}
+  .ok{color:var(--ok)} .bad{color:var(--bad)}
+  h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+     margin:30px 0 4px;font-weight:600}
+  video{width:100%;max-width:320px;border-radius:10px;margin-top:14px;background:#000}
+  .note{margin-top:26px;padding:14px;border:1px solid var(--line);border-radius:10px;
+        color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<h1>Что говорит твой телефон</h1>
+<p class="sub">Открой эту страницу там же, где лендинг выглядел застывшим, и пришли скриншот.</p>
+
+<h2>Главное</h2>
+<div id="main"></div>
+
+<h2>Живой тест видео</h2>
+<div id="vid"></div>
+<video id="probe" muted loop playsinline preload="auto" src="assets/hero-lite.mp4"></video>
+
+<h2>Браузер</h2>
+<div id="env"></div>
+
+<div class="note" id="verdict">Проверяю…</div>
+
+<script>
+function row(box, good, title, detail){
+  const d = document.createElement("div");
+  d.className = "row";
+  d.innerHTML = '<b class="' + (good ? "ok" : "bad") + '">' + (good ? "✓" : "✕") + '</b>' +
+                '<div class="t">' + title + '<i>' + detail + '</i></div>';
+  document.getElementById(box).appendChild(d);
+}
+
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+row("main", !RM,
+    RM ? "Уменьшение движения ВКЛЮЧЕНО" : "Уменьшение движения выключено",
+    RM ? "Это и гасит видео, буквы и частицы. Настройки → Универсальный доступ → Движение."
+       : "Анимации разрешены.");
+
+const c = navigator.connection || {};
+row("env", true, "Связь",
+    (c.effectiveType || "неизвестно") + (c.downlink ? " · около " + c.downlink + " Мбит/с" : "") +
+    (c.saveData ? " · ЭКОНОМИЯ ТРАФИКА ВКЛЮЧЕНА" : ""));
+row("env", true, "Браузер", navigator.userAgent);
+row("env", true, "Экран", innerWidth + " × " + innerHeight + ", плотность " + (devicePixelRatio || 1));
+
+const v = document.getElementById("probe");
+const started = () => v.currentTime > 0 && !v.paused && !v.ended && v.readyState > 2;
+
+v.play().then(() => {
+  setTimeout(() => {
+    row("vid", started(), started() ? "Видео играет само" : "Видео не пошло, хотя запрет не выдан",
+        "Готовность " + v.readyState + " · сеть " + v.networkState + " · позиция " + v.currentTime.toFixed(2) + " с");
+    verdict();
+  }, 2500);
+}).catch(e => {
+  row("vid", false, "Автозапуск ЗАПРЕЩЁН телефоном", e.name + ": " + e.message);
+  row("vid", true, "Скорее всего — режим энергосбережения",
+      "Жёлтая батарейка в углу. Он всегда блокирует автозапуск видео.");
+  verdict();
+});
+
+setTimeout(() => {
+  if (!document.getElementById("vid").children.length){
+    row("vid", false, "Видео не загрузилось за 8 секунд",
+        "Готовность " + v.readyState + " · сеть " + v.networkState +
+        (v.error ? " · ошибка " + v.error.code : "") + " — похоже на медленную связь.");
+    verdict();
+  }
+}, 8000);
+
+function verdict(){
+  const el = document.getElementById("verdict");
+  if (RM) el.innerHTML = "<b class='bad'>Причина найдена.</b> На телефоне включено «Уменьшение движения». Выключи его: <b>Настройки → Универсальный доступ → Движение → Уменьшение движения</b>. Сайт исправен — это настройка телефона.";
+  else if (started()) el.innerHTML = "<b class='ok'>Здесь видео играет.</b> Значит дело не в телефоне вообще, а в чём-то на самом лендинге — пришли скриншот, разберусь.";
+  else el.innerHTML = "<b class='bad'>Телефон блокирует автозапуск.</b> Чаще всего это режим энергосбережения. Отключи его и обнови страницу.";
+}
+</script>
+</body>
+</html>
