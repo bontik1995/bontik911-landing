@@ -2144,7 +2144,30 @@ const CONFIG = {
 };
 
 /* ---------- ссылки ---------- */
-document.querySelectorAll("[data-tg]").forEach(a => { a.href = CONFIG.TG; a.target = "_blank"; a.rel = "noopener"; });
+/* ---------- метка источника ----------
+   Ссылку с меткой кидаем в пост: bontik911.vercel.app/?from=reels12
+   Метка едет с человеком в бота: /start reels12 — и видна в статистике.
+   Telegram разрешает в метке только латиницу, цифры, дефис и подчёркивание. */
+const SRC = (() => {
+  const clean = v => {
+    /* кириллица и пробелы вырезаются: от «рилс-12» остался бы огрызок «-12»,
+       поэтому огрызки без единой буквы или цифры отбрасываем целиком */
+    const t = String(v || "").replace(/[^A-Za-z0-9_-]/g, "").replace(/^[-_]+|[-_]+$/g, "").slice(0, 40);
+    return /[A-Za-z0-9]/.test(t) ? t : "";
+  };
+  const q = new URLSearchParams(location.search);
+  let m = clean(q.get("from") || q.get("utm_source") || q.get("utm_campaign"));
+  /* метка запоминается на сеанс: переключение языка перезагружает страницу */
+  try {
+    if (m) sessionStorage.setItem("src", m);
+    else m = clean(sessionStorage.getItem("src"));
+  } catch (e) {}
+  return m || "site";
+})();
+
+const TG_LINK = CONFIG.TG.replace(/\?start=.*$/, "") + "?start=" + SRC;
+
+document.querySelectorAll("[data-tg]").forEach(a => { a.href = TG_LINK; a.target = "_blank"; a.rel = "noopener"; });
 document.querySelectorAll("[data-ig]").forEach(a => { a.href = CONFIG.IG; a.target = "_blank"; a.rel = "noopener"; });
 
 /* ==========================================================================
@@ -2369,6 +2392,7 @@ document.getElementById("yr").textContent = new Date().getFullYear();
           when: (d.get("when") || "").trim(),
           website: d.get("website") || "",
           lang: LANG,
+          source: SRC,
           page: location.pathname + location.search
         })
       });

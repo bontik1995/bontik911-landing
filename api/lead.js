@@ -3,7 +3,7 @@
  * Токен живёт в переменных окружения Vercel и в браузер не попадает.
  */
 
-const LIMITS = { task: 2000, contact: 200, when: 120, lang: 5, page: 200 };
+const LIMITS = { task: 2000, contact: 200, when: 120, lang: 5, page: 200, source: 40 };
 
 function clean(v, max) {
   return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, max);
@@ -40,6 +40,10 @@ module.exports = async function handler(req, res) {
   const when = clean(body.when, LIMITS.when);
   const lang = clean(body.lang, LIMITS.lang) || "ru";
   const page = clean(body.page, LIMITS.page);
+  /* метка поста: та же, что уезжает в бота через /start */
+  const rawSource = clean(body.source, LIMITS.source)
+    .replace(/[^A-Za-z0-9_-]/g, "").replace(/^[-_]+|[-_]+$/g, "");
+  const source = /[A-Za-z0-9]/.test(rawSource) ? rawSource : "site";
 
   if (task.length < 10) return res.status(400).json({ ok: false, error: "task_too_short" });
   if (contact.length < 3) return res.status(400).json({ ok: false, error: "contact_required" });
@@ -49,8 +53,9 @@ module.exports = async function handler(req, res) {
     "<b>Задача:</b>\n" + esc(task) + "\n\n" +
     "<b>Связь:</b> " + esc(contact) + "\n" +
     (when ? "<b>Когда нужно:</b> " + esc(when) + "\n" : "") +
-    "<b>Язык страницы:</b> " + esc(lang) +
-    (page ? "\n<b>Откуда:</b> " + esc(page) : "");
+    "<b>Язык страницы:</b> " + esc(lang) + "\n" +
+    "<b>Метка:</b> " + esc(source) +
+    (page ? "\n<b>Страница:</b> " + esc(page) : "");
 
   try {
     const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
