@@ -370,10 +370,10 @@ UI = {
         ("unknown", "🤔 Weiß ich noch nicht — ich brauche Beratung"),
     ],
     "lead_budgets": [
-        ("<400", "bis 400 €"),
-        ("400-900", "400 – 900 €"),
-        ("900-1800", "900 – 1800 €"),
-        ("1800+", "über 1800 €"),
+        ("<590", "bis 590 €"),
+        ("590-990", "590 – 990 €"),
+        ("990-1690", "990 – 1690 €"),
+        ("1690+", "über 1690 €"),
         ("ask", "Sagen Sie mir, was es kostet"),
     ],
     "lead_deadlines": [
