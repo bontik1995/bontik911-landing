@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Сборка презентационных роликов по услугам.
 #
-#   ./build.sh            — все четыре ролика
-#   ./build.sh 2          — только ролик 2
-#   ./build.sh 3 stills   — стоп-кадры ролика 3 для проверки вёрстки (out/v3_stills)
+#   ./build.sh               — все ролики: 4 про услуги (v1–v4) и 5 разборов скилов (s1–s5)
+#   ./build.sh "s2 s3"       — только выбранные
+#   ./build.sh s3 stills     — стоп-кадры для проверки вёрстки (out/s3_stills)
 #
 # Что происходит:
 #   1. футажи из ../../assets режутся в кадры 30 к/с (cache/), лендинг снимается скриншотами;
@@ -13,8 +13,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-NAMES=([1]="01-saity-i-lendingi" [2]="02-telegram-boty" [3]="03-ii-agenty-i-avtomatizaciya" [4]="04-ai-reklama")
-WHICH=${1:-"1 2 3 4"}
+declare -A NAMES=([v1]="01-saity-i-lendingi" [v2]="02-telegram-boty" [v3]="03-ii-agenty-i-avtomatizaciya" [v4]="04-ai-reklama"
+  [s1]="skill-01-hyperframes" [s2]="skill-02-remotion" [s3]="skill-03-taste-skill" [s4]="skill-04-impeccable" [s5]="skill-05-emil-kowalski")
+WHICH=${1:-"v1 v2 v3 v4 s1 s2 s3 s4 s5"}
 MODE=${2:-full}
 
 # 1. исходники
@@ -27,15 +28,15 @@ done
 mkdir -p out video
 for n in $WHICH; do
   if [ "$MODE" = "stills" ]; then
-    node render.mjs v$n.html out/v$n.mp4 --stills 3,8,12,18,22,27,35,45,57,69,81,93,105,116,123,130
+    node render.mjs $n.html out/$n.mp4 --stills 3,8,12,18,22,27,35,45,57,69,81,93,105,116,123,130
     continue
   fi
   echo "▶ ролик $n — ${NAMES[$n]}"
-  node render.mjs v$n.html out/v$n.mp4
-  python3 audio.py out/v$n.cues.json out/v$n.wav
-  ffmpeg -v error -y -i out/v$n.video.mp4 -i out/v$n.wav -map 0:v -map 1:a \
+  node render.mjs $n.html out/$n.mp4
+  python3 audio.py out/$n.cues.json out/$n.wav
+  ffmpeg -v error -y -i out/$n.video.mp4 -i out/$n.wav -map 0:v -map 1:a \
     -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -profile:v high -tune animation \
     -c:a aac -b:a 192k -movflags +faststart -shortest "video/${NAMES[$n]}.mp4"
-  rm -f out/v$n.video.mp4
+  rm -f out/$n.video.mp4
   echo "  готово → video/${NAMES[$n]}.mp4 ($(du -h "video/${NAMES[$n]}.mp4" | cut -f1))"
 done

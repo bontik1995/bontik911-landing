@@ -1,7 +1,7 @@
 /* Общие сцены для всех четырёх роликов: заставка, хук, титул услуги,
    шаблон «возможность + демо», отзыв, цена, финал. */
 (function () {
-  const { W, H, P, PIO, Ease, h, tf, op, split, chars, scramble, count, lerp, clamp, rnd, logoSvg, clip, clipAt } = E;
+  const { W, H, P, PIO, Ease, h, tf, op, show, split, chars, scramble, count, lerp, clamp, rnd, logoSvg, clip, clipAt } = E;
   const K = {};
 
   // ── Заставка: знак собирается из трёх узлов, вылетает слово
@@ -264,6 +264,109 @@
       op(box, P(lt, o.steps[0][0] - 1, o.steps[0][0] - .5));
     };
   };
+
+  // ── Подсветка кода: строки, теги, атрибуты, ключевые слова, комментарии
+  K.hl = code => {
+    let s = E.esc(code).replace(/<br>/g, '\n');
+    const out = [];
+    const re = /(\/\/[^\n]*|&lt;!--.*?--&gt;)|("[^"]*"|'[^']*'|`[^`]*`)|(&lt;\/?[\w-]+|\/?>)|\b(const|let|return|import|from|export|default|function|await|async|npx|new)\b|([\w-]+)(?==)|(\b\d+(?:\.\d+)?\b)/g;
+    let last = 0, m;
+    while ((m = re.exec(s))) {
+      out.push(s.slice(last, m.index));
+      const [t, c, str, tag, kw, attr, num] = m;
+      const col = c ? 'var(--dim)' : str ? '#FFB547' : tag ? '#12E29A' : kw ? '#FF7AB6' : attr ? '#41C9BE' : '#8DF0DC';
+      out.push(`<span style="color:${col}">${t}</span>`);
+      last = m.index + t.length;
+    }
+    out.push(s.slice(last));
+    return out.join('');
+  };
+  // панель кода: строки появляются по таймингу lines[i].t, подсветка строки — hlT [[t0,t1,idx]]
+  K.code = (parent, o) => {
+    const box = h('div', 'card abs', parent, null, `left:${o.x}px;top:${o.y}px;width:${o.w}px;padding:${o.title ? 58 : 26}px 0 26px;font-family:var(--f-mono);font-size:${o.fs || 22}px;line-height:1.65`);
+    if (o.title) h('div', 'abs mono', box, `<span style="color:#FF5A4E">●</span> <span style="color:#FFB547">●</span> <span style="color:#12E29A">●</span>&nbsp;&nbsp;${o.title}`, 'left:22px;top:16px;font-size:16px;color:var(--muted)');
+    const rows = o.lines.map((ln, i) => {
+      const r = h('div', null, box, null, 'display:flex;padding:0 26px 0 0;white-space:pre');
+      h('span', null, r, String(i + 1), 'width:52px;text-align:right;padding-right:18px;color:var(--dim);flex:none');
+      const c = h('span', null, r, K.hl(ln.s), '');
+      return [r, ln, c];
+    });
+    return lt => {
+      op(box, P(lt, o.lines[0].t - .4, o.lines[0].t));
+      rows.forEach(([r, ln], i) => {
+        const p = P(lt, ln.t, ln.t + .35, 'outExpo');
+        op(r, p); r.style.transform = `translateX(${lerp(-24, 0, p)}px)`;
+        let on = false; (o.hlT || []).forEach(([a, b, k]) => { if (k === i && lt >= a && lt < b) on = true; });
+        r.style.background = on ? 'rgba(18,226,154,.13)' : '';
+        r.style.boxShadow = on ? 'inset 4px 0 0 var(--em)' : '';
+      });
+    };
+  };
+
+  // ── Схема из шагов: nodes [[t, label, sub]] слева направо, по стрелкам бежит точка
+  K.flow = (parent, o) => {
+    const n = o.nodes.length, gap = (o.w - n * o.nw) / (n - 1);
+    const els = o.nodes.map(([t, a, b], i) => h('div', 'card abs', parent, `<div class="label" style="font-size:16px;margin-bottom:10px">шаг ${i + 1}</div><div style="font-size:${o.fs || 28}px;font-weight:600;line-height:1.25">${a}</div>${b ? `<div class="mono" style="font-size:18px;color:var(--muted);margin-top:10px;line-height:1.4">${b}</div>` : ''}`, `left:${o.x + i * (o.nw + gap)}px;top:${o.y}px;width:${o.nw}px;min-height:${o.nh || 220}px;padding:26px 28px`));
+    const arrows = o.nodes.slice(1).map((_, i) => h('div', 'abs', parent, null, `left:${o.x + (i + 1) * o.nw + i * gap + 10}px;top:${o.y + (o.nh || 220) / 2}px;height:3px;width:0;background:var(--em)`));
+    const dots = arrows.map(() => h('div', 'abs', parent, null, 'width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 20px 6px rgba(18,226,154,.7)'));
+    return lt => {
+      els.forEach((e, i) => { const t = o.nodes[i][0], p = P(lt, t, t + .5, 'outBack'); op(e, clamp(p)); e.style.transform = `translateY(${lerp(50, 0, clamp(p))}px)`; e.classList.toggle('hl', lt >= t && (i === n - 1 || lt < o.nodes[i + 1][0])); });
+      arrows.forEach((a, i) => {
+        const t0 = o.nodes[i][0] + .3, t1 = o.nodes[i + 1][0];
+        a.style.width = (P(lt, t0, t1, 'io') * (gap - 20)) + 'px';
+        const k = P(lt, t0, t1, 'io'); show(dots[i], k > 0 && k < 1);
+        E.tf(dots[i], o.x + (i + 1) * o.nw + i * gap + 10 + k * (gap - 20) - 8, o.y + (o.nh || 220) / 2 - 7);
+      });
+    };
+  };
+
+  // ── «В чём силён / когда не нужен»
+  K.versus = (t0, dur, o) => E.scene(t0, dur, { tin: o.tin || 'iris', td: o.td || .8, drift: .025 }, (S, R) => {
+    h('div', 'label abs', R, o.label || '[ в чём силён ]', 'left:160px;top:150px');
+    const tt = h('div', 'disp abs', R, null, 'left:160px;top:190px;font-size:84px;width:1600px');
+    const tcs = split(tt, o.title);
+    const col = (x, head, items, good) => {
+      const c = h('div', 'card abs', R, null, `left:${x}px;top:340px;width:780px;padding:38px 42px;min-height:560px`);
+      h('div', 'label', c, head, `margin-bottom:22px;font-size:20px;color:${good ? 'var(--em)' : 'var(--amber)'}`);
+      return [c, items.map(t => h('div', 'row', c, `<span style="color:${good ? 'var(--em)' : 'var(--amber)'};font-family:var(--f-mono);margin-right:18px;font-size:30px;line-height:1.2">${good ? '+' : '—'}</span><span>${t}</span>`, 'font-size:30px;line-height:1.35;margin:16px 0;align-items:flex-start'))];
+    };
+    const [cA, iA] = col(160, o.goodHead || 'силён в', o.good, true);
+    const [cB, iB] = col(980, o.badHead || 'не для этого', o.bad, false);
+    [...iA, ...iB].forEach((_, i) => S.cue(1.2 + i * .45, 'pop', { v: .4 }));
+    return lt => {
+      chars(tcs, lt, .3, { stagger: .02 });
+      [cA, cB].forEach((c, i) => { const p = P(lt, .6 + i * .2, 1.2 + i * .2, 'outExpo'); op(c, p); tf(c, 0, lerp(60, 0, p)); });
+      iA.forEach((e, i) => { const p = P(lt, 1.2 + i * .45, 1.6 + i * .45, 'outExpo'); op(e, p); tf(e, lerp(-30, 0, p), 0); });
+      iB.forEach((e, i) => { const p = P(lt, 1.2 + (iA.length + i) * .45, 1.6 + (iA.length + i) * .45, 'outExpo'); op(e, p); tf(e, lerp(-30, 0, p), 0); });
+    };
+  });
+
+  // ── Терминал: команды печатаются по очереди. cmds: [[t, text, note]]
+  K.terminal = (t0, dur, o) => E.scene(t0, dur, { tin: o.tin || 'push', td: o.td || .7, drift: .02 }, (S, R) => {
+    h('div', 'label abs', R, o.label || '[ как вызвать ]', 'left:160px;top:150px');
+    const tt = h('div', 'disp abs', R, null, 'left:160px;top:190px;font-size:84px;width:1600px');
+    const tcs = split(tt, o.title || 'Установка и *команды*');
+    const term = h('div', 'card abs', R, null, 'left:160px;top:330px;width:1600px;height:600px;padding:70px 44px 30px;font-family:var(--f-mono);font-size:30px;line-height:1.6');
+    h('div', 'abs mono', term, '<span style="color:#FF5A4E">●</span> <span style="color:#FFB547">●</span> <span style="color:#12E29A">●</span>&nbsp;&nbsp;claude code', 'left:24px;top:20px;font-size:18px;color:var(--muted)');
+    const rows = o.cmds.map(([t, c, note]) => {
+      const r = h('div', null, term, null, 'margin-bottom:22px');
+      const line = h('div', null, r, '');
+      const nt = note ? h('div', null, r, '↳ ' + note, 'font-size:22px;color:var(--muted);margin-left:34px') : null;
+      S.typeCues(t, c, 32, 3);
+      return [r, line, nt, t, c];
+    });
+    return lt => {
+      chars(tcs, lt, .3, { stagger: .02 });
+      op(term, P(lt, .5, .9)); tf(term, 0, lerp(40, 0, P(lt, .5, 1.1, 'outExpo')));
+      rows.forEach(([r, line, nt, t, c], i) => {
+        op(r, lt >= t - .3 ? 1 : 0);
+        const done = lt > t + c.length / 32;
+        const next = rows[i + 1];
+        line.innerHTML = '<span style="color:var(--em)">❯ </span>' + K.hl(c.slice(0, clamp(Math.floor((lt - t) * 32), 0, c.length))) + ((!next || lt < next[3] - .3) && lt >= t - .3 ? `<span style="color:var(--em);opacity:${Math.floor(lt * 2.2) % 2 ? 0 : 1}">▍</span>` : '');
+        if (nt) op(nt, P(lt, t + c.length / 32 + .1, t + c.length / 32 + .5));
+      });
+    };
+  });
 
   window.K = K;
 })();
