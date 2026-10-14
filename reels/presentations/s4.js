@@ -201,14 +201,14 @@
   function SHORT_TIMELINE() {
     K.hook(0, 5.6, [
       { t: .15, d: 2.6, text: 'Интерфейс готов,\nно что-то *не так*', size: 104, w: 950, y: 340, kicker: '[ impeccable за 40 секунд ]' },
-      { t: 2.9, d: 2.7, text: 'Что именно —\n*не объяснить*', size: 116, w: 950, y: 340 },
+      { t: 2.9, d: 3.6, text: 'Что именно —\n*не объяснить*', size: 116, w: 950, y: 340 },
     ], { drift: .07, extra: (S, R) => {
       const u = ui(R, 1180, 280, 1.08);
       const mk = (x, y, t) => h('div', 'abs', R, `<span style="position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(255,90,78,.3)"></span><span class="chip" style="position:absolute;left:20px;top:-18px;background:var(--red);border-color:var(--red);color:#fff;font-size:18px;white-space:nowrap">${t}</span>`, `left:${x}px;top:${y}px`);
       const ms = [mk(1220, 455, 'отступы 24 / 31 / 19'), mk(1480, 400, 'серый на цветном'), mk(1530, 650, 'кнопка теряется')];
       ms.forEach((_, i) => S.cue(.9 + i * .4, 'hit', { v: .4 }));
       return lt => {
-        const p = P(lt, .1, .6, 'outExpo'), out = 1 - P(lt, 5.1, 5.6);
+        const p = P(lt, .1, .6, 'outExpo'), out = 1;   // уходит вместе с переходом, без пустого кадра
         op(u.el, p * out); tf(u.el, lerp(80, 0, p), 0);
         ms.forEach((m, i) => { const q = P(lt, .9 + i * .4, 1.2 + i * .4, 'outBack'); op(m, clamp(q) * out); m.style.transform = `scale(${lerp(.5, 1, clamp(q))})`; });
       };

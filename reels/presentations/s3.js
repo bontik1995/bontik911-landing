@@ -196,7 +196,7 @@
   function SHORT_TIMELINE() {
     K.hook(0, 5.6, [
       { t: .15, d: 2.6, text: 'Фиолетовый градиент,\nвсё *по центру*', size: 100, w: 950, y: 340, kicker: '[ taste-skill за 40 секунд ]' },
-      { t: 2.9, d: 2.7, text: 'Три карточки\nс *эмодзи*', size: 124, w: 950, y: 340 },
+      { t: 2.9, d: 3.6, text: 'Три карточки\nс *эмодзи*', size: 124, w: 950, y: 340 },
     ], { drift: .07, extra: (S, R) => {
       const mk = mock(R, 1130, 300, 1.05);
       const box = (x, y, w, hh) => h('div', 'abs', R, null, `left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border:4px dashed var(--red);border-radius:16px`);
@@ -207,7 +207,7 @@
       const K3 = [[b1, t1, .6], [vl, t2, 1.2], [b2, t3, 3.1]];
       K3.forEach(([, , a]) => S.cue(a, 'hit', { v: .4 }));
       return lt => {
-        const p = P(lt, .1, .6, 'outExpo'), out = 1 - P(lt, 5.1, 5.6);
+        const p = P(lt, .1, .6, 'outExpo'), out = 1;   // уходит вместе с переходом, без пустого кадра
         op(mk.el, p * out); tf(mk.el, lerp(80, 0, p), 0);
         K3.forEach(([b, t, a]) => { const q = P(lt, a, a + .3, 'outBack'); op(b, clamp(q) * out); op(t, clamp(q) * out); t.style.transform = `scale(${lerp(.6, 1, clamp(q))})`; });
       };
