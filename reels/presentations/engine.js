@@ -170,7 +170,7 @@
     scenes.push({ t0, dur, wrap, root, u, opts });
     return S;
   }
-  const TX_SOUND = { wipe: 'whoosh', diag: 'whoosh', push: 'whoosh', zoom: 'swell', iris: 'whoosh', bars: 'whoosh', glitch: 'glitch', flash: 'hit', up: 'whoosh', fade: 'air' };
+  const TX_SOUND = { blur: 'swell', slide: 'whoosh', wipe: 'whoosh', diag: 'whoosh', push: 'whoosh', zoom: 'swell', iris: 'whoosh', bars: 'whoosh', glitch: 'glitch', flash: 'hit', up: 'whoosh', fade: 'air' };
 
   function buildTx() {
     TX.edge = h('div', 'abs', TX, null, 'top:-200px;height:1480px;width:22px;background:var(--em);box-shadow:0 0 60px 18px rgba(18,226,154,.55);visibility:hidden');
@@ -190,6 +190,20 @@
       const lin = (t - s.t0) / td, p = Ease.ioExpo(lin), A = s.wrap, B = prev.wrap;
       switch (tin) {
         case 'fade': A.style.opacity = Ease.io(lin); break;
+        case 'blur': {
+          // мягкая смена: старая сцена расплывается и уходит вглубь, новая проявляется из размытия
+          const k = Ease.io(lin);
+          A.style.opacity = k; A.style.filter = `blur(${(1 - k) * 22}px)`; A.style.transform = `scale(${lerp(1.08, 1, k)})`;
+          B.style.filter = `blur(${k * 22}px)`; B.style.transform = `scale(${lerp(1, .94, k)})`;
+          break;
+        }
+        case 'slide': {
+          // толчок с размытием движения
+          const k = Ease.ioExpo(lin), mb = Math.sin(lin * Math.PI) * 14;
+          A.style.transform = `translateX(${(1 - k) * W * .5}px)`; A.style.opacity = Ease.out(Math.min(1, lin * 1.6)); A.style.filter = `blur(${mb}px)`;
+          B.style.transform = `translateX(${-k * W * .4}px)`; B.style.opacity = 1 - Ease.in(lin); B.style.filter = `blur(${mb}px)`;
+          break;
+        }
         case 'wipe': {
           A.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
           show(TX.edge, 1); TX.edge.style.left = (p * W - 11) + 'px'; TX.edge.style.transform = '';

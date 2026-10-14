@@ -107,7 +107,9 @@
     let extra = null;
     if (o.chip) extra = h('div', 'chip on', col, o.chip, 'margin-top:40px;font-size:24px');
     const area = h('div', 'abs', R, null, side === 'left' ? `left:840px;top:110px;width:960px;height:860px` : `left:120px;top:110px;width:960px;height:860px`);
-    const du = demo(S, area) || (() => { });
+    const sp = o.speed || 1;
+    const du0 = demo(sp === 1 ? S : K.fast(S, sp), area) || (() => { });
+    const du = lt => du0(lt * sp);
     S.cue(.25, 'pop', { v: .6 });
     return lt => {
       n1.textContent = String(o.n).padStart(2, '0');
@@ -365,6 +367,35 @@
         line.innerHTML = '<span style="color:var(--em)">❯ </span>' + K.hl(c.slice(0, clamp(Math.floor((lt - t) * 32), 0, c.length))) + ((!next || lt < next[3] - .3) && lt >= t - .3 ? `<span style="color:var(--em);opacity:${Math.floor(lt * 2.2) % 2 ? 0 : 1}">▍</span>` : '');
         if (nt) op(nt, P(lt, t + c.length / 32 + .1, t + c.length / 32 + .5));
       });
+    };
+  });
+
+  // ── Ускорение: тот же демо-код, но время внутри идёт в sp раз быстрее (и метки звука тоже)
+  K.fast = (S, sp) => Object.assign({}, S, {
+    cue: (lt, type, o = {}) => S.cue(lt / sp, type, Object.assign({}, o, o.d ? { d: o.d / sp } : {})),
+    typeCues: (lt0, text, cps = 22, step = 2) => S.typeCues(lt0 / sp, text, cps * sp, step),
+  });
+  K.fastScene = (t0, dur, opts, sp, build) => E.scene(t0, dur, opts, (S, R) => { const u = build(K.fast(S, sp), R) || (() => { }); return lt => u(lt * sp); });
+
+  // ── Короткий финал: команда + логотип и контакт
+  K.outroShort = (t0, dur, o) => E.scene(t0, dur, { tin: o.tin || 'blur', td: o.td || .7, drift: .03 }, (S, R) => {
+    const lab = h('div', 'label abs', R, '', 'left:0;top:250px;width:1920px;text-align:center');
+    const cmd = h('div', 'abs mono', R, '', 'left:0;top:310px;width:1920px;text-align:center;font-size:64px;color:var(--text)');
+    const ins = h('div', 'abs mono', R, '', 'left:0;top:420px;width:1920px;text-align:center;font-size:28px;color:var(--muted)');
+    const row = h('div', 'abs row', R, null, 'left:0;top:600px;width:1920px;justify-content:center;gap:28px');
+    const lg = logoSvg(row, 96, 'position:relative');
+    const word = h('div', 'disp', row, null, 'font-size:84px;font-weight:600;text-transform:none;letter-spacing:.01em');
+    const wc = split(word, 'bontik911');
+    const hd = h('div', 'abs mono', R, '', 'left:0;top:760px;width:1920px;text-align:center;font-size:32px;color:var(--em);letter-spacing:.06em');
+    const black = h('div', 'full', R, null, 'background:#000;opacity:0');
+    S.typeCues(.5, o.cmd, 26, 2); S.cue(2.6, 'impact', { v: .6 });
+    return lt => {
+      scramble(lab, o.label || '[ как вызвать ]', lt, .1, .4);
+      cmd.innerHTML = '<span style="color:var(--em)">❯ </span>' + K.hl(o.cmd.slice(0, clamp(Math.floor((lt - .5) * 26), 0, o.cmd.length))) + `<span style="color:var(--em);opacity:${Math.floor(lt * 2.2) % 2 ? 0 : 1}">▍</span>`;
+      ins.textContent = o.install || ''; op(ins, P(lt, 1.6, 2));
+      op(row, P(lt, 2.5, 2.7)); lg.anim(lt, 2.6); chars(wc, lt, 2.9, { stagger: .035, dur: .6 });
+      scramble(hd, o.handle || 't.me/bontik911 · больше разборов', lt, 3.4, .8);
+      op(black, P(lt, dur - .6, dur - .05, 'io'));
     };
   });
 

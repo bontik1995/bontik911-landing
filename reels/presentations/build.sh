@@ -2,7 +2,7 @@
 # Сборка презентационных роликов по услугам.
 #
 #   ./build.sh               — все ролики: 4 про услуги (v1–v4) и 5 разборов скилов (s1–s5)
-#   ./build.sh "s2 s3"       — только выбранные
+#   ./build.sh "s2 s3"       — только выбранные (s3s, s4s — короткие версии на 40 с)
 #   ./build.sh s3 stills     — стоп-кадры для проверки вёрстки (out/s3_stills)
 #
 # Что происходит:
@@ -14,8 +14,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 declare -A NAMES=([v1]="01-saity-i-lendingi" [v2]="02-telegram-boty" [v3]="03-ii-agenty-i-avtomatizaciya" [v4]="04-ai-reklama"
-  [s1]="skill-01-hyperframes" [s2]="skill-02-remotion" [s3]="skill-03-taste-skill" [s4]="skill-04-impeccable" [s5]="skill-05-emil-kowalski")
-WHICH=${1:-"v1 v2 v3 v4 s1 s2 s3 s4 s5"}
+  [s1]="skill-01-hyperframes" [s2]="skill-02-remotion" [s3]="skill-03-taste-skill" [s4]="skill-04-impeccable" [s5]="skill-05-emil-kowalski"
+  [s3s]="skill-03-taste-skill-40s" [s4s]="skill-04-impeccable-40s")
+WHICH=${1:-"v1 v2 v3 v4 s1 s2 s3 s4 s5 s3s s4s"}
 MODE=${2:-full}
 
 # 1. исходники
