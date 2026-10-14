@@ -7,7 +7,8 @@
 переход, клик курсора и уведомление уже знают свой момент — здесь они
 превращаются в звук. Музыка синтезируется с нуля, без сэмплов и лицензий.
 
-  python3 audio.py out/v1.cues.json out/v1.wav
+  python3 audio.py out/v1.cues.json out/v1.wav            — только эффекты, половина самых значимых
+  python3 audio.py out/v1.cues.json out/v1.wav --music    — с музыкой и всеми эффектами
 """
 import json, sys
 import numpy as np
@@ -373,15 +374,37 @@ def build_music(cfg, dur):
     return mus[:n]
 
 
+# насколько эффект важен для смысла кадра: переходы и удары на заголовках — главное,
+# тики клавиатуры и мелкие «попы» — первыми под нож
+RANK = dict(impact=10, whoosh=9, swell=9, glitch=9, hit=8, success=7, ping=6, click=6, riser=5, air=3, pop=3, typing=2, tick=1)
+
+
+def pick_cues(cues, keep=.5, gap=.3):
+    """Оставить долю `keep` самых значимых эффектов, не ближе `gap` секунд друг к другу."""
+    cues = [c for c in cues if c['type'] in SFX]
+    target = int(round(len(cues) * keep))
+    order = sorted(cues, key=lambda c: (-RANK.get(c['type'], 0), c['t']))
+    kept = []
+    for c in order:
+        if len(kept) >= target:
+            break
+        if all(abs(c['t'] - k['t']) >= gap for k in kept):
+            kept.append(c)
+    return sorted(kept, key=lambda c: c['t'])
+
+
 def main():
     cj, out = sys.argv[1], sys.argv[2]
+    with_music = '--music' in sys.argv
     data = json.load(open(cj))
     dur = data['duration']
     n = int((dur + 2) * SR)
-    music = build_music(data.get('music', {}), dur)
+    music = build_music(data.get('music', {}), dur) if with_music else np.zeros((n, 2))
+    cues = data['cues'] if with_music else pick_cues(data['cues'])
+    print(f'  эффектов: {len(cues)} из {len(data["cues"])}' + ('' if with_music else ' · без музыки'))
     fx = np.zeros((n, 2))
     last = {}
-    for c in data['cues']:
+    for c in cues:
         typ = c['type']; t = c['t']; v = c.get('v', 1.0)
         if typ not in SFX: continue
         # тики не чаще 30 мс, чтобы не превращались в шум
@@ -395,7 +418,7 @@ def main():
         else:
             add(fx, sig, t, 1.0, pan)
     fx = fx + reverb(fx, .5) * .5
-    mix = music * .78 + fx * .9
+    mix = music * .78 + fx * .9 if with_music else fx
     mix[:, 0] = hp(mix[:, 0], 28); mix[:, 1] = hp(mix[:, 1], 28)
     # мастер: мягкий клиппер + нормализация
     mix = np.tanh(mix * 1.15) / np.tanh(1.15)
